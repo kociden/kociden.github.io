@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Gamejam Sapporo@北大 | AIで、1日で、ゲームを作る。</title>
+<meta name="description" content="2026年11月29日(日)、北海道大学で開催。AIを使って、コードが書けなくても1日でゲームを1本作るゲームジャム。参加無料・懇親会つき。">
+<meta property="og:title" content="AI Gamejam Sapporo@北大">
+<meta property="og:description" content="11/29(日) 北海道大学。AIで、1日で、ゲームを作る。">
+<meta property="og:image" content="https://kociden.github.io/events/aigamejam-2026/img/hero.png">
+<meta property="og:url" content="https://kociden.github.io/events/aigamejam-2026/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;line-height:1.85;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
+.top nav{display:flex;gap:24px}
+.top nav a{text-decoration:none;font-size:14px}
+@media (max-width:760px){.top nav{display:none}}
+.hero-art img{width:100%}
+.facts{list-style:none;margin:0;padding:0}
+.cta-note{display:block;font-size:13px;margin-top:12px}
+section{padding:96px 0}
+h2{margin:0 0 28px;line-height:1.3;word-break:auto-phrase;text-wrap:balance}
+.lead,h3,.stages b{word-break:auto-phrase}
+h3{margin:0 0 8px;line-height:1.5}
+p{margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr;gap:28px}}
+.stages{list-style:none;margin:0;padding:0}
+.stages li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;align-items:baseline}
+.stages b{display:block}
+.person img,.person .tbd{width:112px;height:112px;object-fit:cover;margin-bottom:16px}
+.person .tbd{display:grid;place-items:center}
+details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:700}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";flex:none}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0}
+ul.list{margin:0;padding-left:1.2em}
+.sponsor-logo{height:46px;width:auto;margin:8px 0 12px}
+.sponsor-sub{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:18px 0 4px}
+.sponsor-logo-sm{height:30px;width:auto;background:#fff;padding:4px 8px}
+.sponsor-name{font-weight:700}
+.person img.logo{object-fit:contain;background:#fff;padding:16px}
+.date-main{text-align:center;margin:0 0 64px}
+.date-label{display:inline-block;font-weight:900;font-size:17px;letter-spacing:.12em;margin:0 0 6px}
+.date-big{font-size:clamp(72px,13vw,168px)!important;line-height:.95!important;margin:0 0 14px!important}
+.date-sub{font-weight:700;margin:0}
+ul.list li{margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--ink:#0B0A0A;--paper:#F2EEE6;--pink:#FF2E8B;--lime:#B4F21C;--orange:#F7741A;--fog:#A9A39A;--sub-ink:#5C564E;
+  --display:"Dela Gothic One",sans-serif;--body:"Zen Kaku Gothic New",sans-serif}
+html{overflow-x:clip}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-weight:500;overflow-x:clip}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.logo{font-family:var(--display);font-size:17px;text-decoration:none}
+.top nav a{color:var(--fog);font-weight:700}.top nav a:hover{color:var(--lime)}
+.top{position:relative;z-index:2}
+section,.hero{position:relative;isolation:isolate}
+section > .wrap,.hero-inner{position:relative;z-index:1}
+/* hero: 絵の後ろでインクが弾ける */
+.hero{padding:24px 0 150px;
+  background:url(/events/aigamejam-2026/img/ink/splat-pink.svg) left -60px top 10px/440px no-repeat,
+             url(/events/aigamejam-2026/img/ink/splat-lime2.svg) right -40px top -40px/380px no-repeat,
+             url(/events/aigamejam-2026/img/ink/splat-orange.svg) left 18% bottom 10px/200px no-repeat,
+             url(/events/aigamejam-2026/img/ink/spray-white.svg) right 12% bottom 40px/420px no-repeat}
+.hero-inner{display:grid;gap:40px;justify-items:center;text-align:center}
+.hero-art{margin:0;max-width:880px;width:100%}
+.hero-art img{border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.lead{font-family:var(--display);font-size:clamp(18px,2.4vw,26px);line-height:1.6;margin:0 0 24px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-bottom:36px;font-weight:700}
+.facts span{color:var(--lime);margin-right:8px}
+/* 申し込みボタン=インクそのもの。文字は飛び散りの本体の中に収まり、ホバーでインクごと動く */
+.cta{display:inline-grid;place-items:center;width:min(460px,92vw);aspect-ratio:520/240;margin:-24px 0 -8px;
+  font-family:var(--display);font-size:clamp(17px,4.6vw,21px);color:var(--ink);text-decoration:none;padding-bottom:4px;
+  background:url(/events/aigamejam-2026/img/ink/cta-lime.svg) center/contain no-repeat;transform:rotate(-3deg);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.cta:hover{transform:rotate(1deg) scale(1.07)}
+.cta:active{transform:rotate(1deg) scale(.98)}
+.cta-note{color:var(--fog);margin-top:18px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.8vw,58px);line-height:1.3}
+h3{font-weight:900;font-size:19px}
+.sub,.desc{color:var(--fog)}
+/* 境界:上のセクションの色が垂れてくる */
+.s-about,.s-crew{background:var(--paper);color:var(--ink);padding-top:170px}
+.s-about::before,.s-crew::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:url(/events/aigamejam-2026/img/ink/drips-black.svg) top left/1200px 150px repeat-x;z-index:0}
+.s-about .sub,.s-crew .sub,.s-crew .desc{color:var(--sub-ink)}
+.s-day,.s-faq{padding-top:170px}
+.s-day::before,.s-faq::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:url(/events/aigamejam-2026/img/ink/drips-paper.svg) top left/1200px 150px repeat-x;z-index:0}
+.s-about{background:url(/events/aigamejam-2026/img/ink/splat-orange.svg) right -80px bottom -80px/320px no-repeat,var(--paper)}
+.s-about h2{position:relative}
+.s-about h2::after{content:"";position:absolute;left:-64px;top:-62px;width:130px;height:130px;background:url(/events/aigamejam-2026/img/ink/splat-pink2.svg) center/contain no-repeat;z-index:-1;opacity:.9}
+.s-day h2{display:inline-block;padding:34px 40px 34px 0;background:url(/events/aigamejam-2026/img/ink/splat-pink2.svg) left -70px center/220px no-repeat;text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink)}
+.stages li{padding:16px 0;border-bottom:1px solid #2A2724}
+.stages time{font-family:var(--display);font-size:24px;line-height:1}
+.stages li.hot time{color:var(--lime)}
+.stages b{font-size:18px;font-weight:900}.stages span{color:var(--fog);font-size:14px}
+.s-info{background:url(/events/aigamejam-2026/img/ink/spray-lime.svg) left 5% top 20px/480px no-repeat,var(--ink)}
+.card{position:relative;background:var(--paper);color:var(--ink);padding:34px;border-radius:4px}
+.card .sub{color:var(--sub-ink)}
+.card::after{content:"";position:absolute;right:-34px;top:-34px;width:110px;height:110px;background:url(/events/aigamejam-2026/img/ink/splat-lime2.svg) center/contain no-repeat}
+.card-accent::after{background-image:url(/events/aigamejam-2026/img/ink/splat-pink.svg)}
+.big{font-family:var(--display);font-size:44px;line-height:1.1;margin:6px 0 14px}
+.card-accent .big{color:var(--pink)}
+.org{align-items:center}
+.org-photo{border-radius:4px}
+.people{margin-top:64px}
+.person{position:relative}
+.person img,.person .tbd{position:relative;border-radius:50%;z-index:1}
+.person::before{content:"";position:absolute;left:-34px;top:-34px;width:180px;height:180px;background:url(/events/aigamejam-2026/img/ink/splat-black.svg) center/contain no-repeat;z-index:0}
+.person:nth-child(2)::before{background-image:url(/events/aigamejam-2026/img/ink/splat-pink2.svg)}
+.person:nth-child(3)::before{background-image:url(/events/aigamejam-2026/img/ink/splat-orange.svg)}
+.person:nth-child(4)::before{background-image:url(/events/aigamejam-2026/img/ink/splat-lime2.svg)}
+.person:nth-child(5)::before{background-image:url(/events/aigamejam-2026/img/ink/splat-pink.svg)}
+.person:nth-child(6)::before{background-image:url(/events/aigamejam-2026/img/ink/splat-black.svg)}
+.ink .people{row-gap:56px}
+.person .tbd{background:var(--ink);color:var(--lime);font-family:var(--display);font-size:40px}
+.role{position:relative;z-index:1;display:inline-block;background:var(--ink);color:var(--lime);font-weight:900;font-size:12px;padding:2px 10px;margin:6px 0 8px}
+details{border-bottom:1px solid #2A2724;padding:18px 0}
+details summary::after{font-family:var(--display);color:var(--pink);font-size:22px;line-height:1}
+details p{color:var(--fog)}
+.s-final{text-align:center;padding:140px 0 160px;
+  background:url(/events/aigamejam-2026/img/ink/splat-pink.svg) center/min(900px,140vw) no-repeat,url(/events/aigamejam-2026/img/ink/spray-lime.svg) right 8% bottom 30px/460px no-repeat,var(--ink)}
+.s-final h2{font-size:clamp(36px,6vw,72px);color:#fff;text-shadow:0 4px 0 var(--ink)}
+.s-final p{font-weight:900;color:#fff}
+.s-final .cta{margin-top:0;background-image:url(/events/aigamejam-2026/img/ink/cta-paper.svg)}
+footer{padding:28px 0 48px;color:var(--fog);font-size:13px}
+@media (max-width:760px){
+  .hero{background-size:260px,220px,140px,260px}
+  .card::after{right:-14px;top:-24px;width:80px;height:80px}
+  .person::before{left:-20px;top:-24px;width:150px;height:150px}
+}
+
+/* 作品(イベント後に追加) */
+.s-works{padding-top:40px;background:url(/events/aigamejam-2026/img/ink/splat-orange.svg) right -90px top 40px/300px no-repeat,var(--ink)}
+.s-works .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:36px}
+.s-works h2{margin:0}
+.s-works .head p{margin:0;color:var(--fog)}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px}
+.work{position:relative;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:4px;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+a.work:hover{transform:rotate(-1.5deg) scale(1.03)}
+.work .shot{position:relative;aspect-ratio:1/1;max-width:100%;overflow:hidden;border-radius:4px 4px 0 0;background:var(--ink)}
+.work .shot img{width:100%;height:100%;object-fit:cover}
+.work .shot .ph{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;font-family:var(--display);font-size:24px;line-height:1.3;color:var(--paper);text-wrap:balance;text-shadow:0 3px 0 var(--ink),0 0 14px var(--ink),0 0 4px var(--ink)}
+.work .tag{position:absolute;left:10px;top:10px;z-index:1;background:var(--ink);color:var(--lime);font-weight:900;font-size:12px;padding:2px 10px}
+.work .txt{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;flex:1}
+.work h3{margin:0;font-size:18px;line-height:1.4}
+.work .by{margin:0;font-size:13px;color:var(--sub-ink)}
+.work .about{margin:4px 0 0;font-size:13px;line-height:1.65}
+.work .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px;font-size:12px;font-weight:700}
+.work .meta span{border:1.5px solid var(--ink);padding:0 8px;border-radius:999px}
+.work .meta .go{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.work.soon{background:transparent;color:var(--paper);border:2px dashed var(--fog)}
+.work.soon .shot{background:repeating-linear-gradient(45deg,#1b1917 0 12px,transparent 12px 24px)}
+.work.soon .shot .ph{color:var(--fog)}
+.work.soon .by{color:var(--fog)}
+</style>
+</head>
+<body class="ink">
+<div class="wrap top">
+  <a class="logo" href="#">AI Gamejam Sapporo@北大</a>
+  <nav><a href="#works">作品</a><a href="#about">イベントについて</a><a href="#day">当日の流れ</a><a href="#crew">運営・審査員</a><a href="#faq">よくある質問</a></nav>
+</div>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <h1 class="sr">AI Gamejam Sapporo@北大 — AIで、1日で、ゲームを作る。2026年11月29日(日)</h1>
+    <figure class="hero-art"><img src="/events/aigamejam-2026/img/hero.png" alt="AI GAMEJAM SAPPORO 2026.11.29 SUN — AIで、1日で、ゲームを作る。" width="660" height="270"></figure>
+    <div class="hero-info">
+      <p class="lead">コードが書けなくても大丈夫。AIと仲間がいれば、1日でゲームは作れる。</p>
+      <ul class="facts">
+        <li><span>日時</span>2026年11月29日(日) 9:00〜21:00</li>
+        <li><span>会場</span>北海道大学 エンレイソウ 2F 第一会議室</li>
+        <li><span>参加費</span>無料(懇親会つき)・定員20名</li>
+      </ul>
+      <div class="cta-box"><a class="cta" href="https://connpass.com/event/409586/">connpassで申し込む</a>
+      <span class="cta-note">申し込みは11月28日(土)23:59まで。1人での申し込みもOK。</span></div>
+    </div>
+  </div>
+</header>
+<main>
+<section id="works" class="s-works">
+  <div class="wrap">
+    <div class="head"><h2>作品</h2><p>11月29日に作られたゲーム。押すと unityroom で、ブラウザのまま遊べます。</p></div>
+    <div class="works">
+<a class="work" href="https://unityroom.com/games/oh-sumo" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 1</span><img src="/events/aigamejam-2026/img/works/oh-sumo.png" alt="Oh！相撲" width="480" height="480" loading="lazy"></div><div class="txt"><h3>Oh！相撲</h3><p class="by">noko</p><p class="about">上から見た土俵で相手を押し出す、オットセイと力士の2D対戦相撲。寿司職人が投げる寿司で回復。CPU戦も2人対戦も。</p><div class="meta"><span>Godot</span><span>想定 3分</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<div class="work soon"><div class="shot"><span class="tag">TEAM 2</span><div class="ph">後日公開</div></div><div class="txt"><h3>後日公開</h3><p class="by">公開までしばらくお待ちください</p></div></div>
+<a class="work" href="https://unityroom.com/games/techno-brade" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 3</span><div class="ph" style="background:url(/events/aigamejam-2026/img/ink/splat-pink.svg) center/150% no-repeat,#1b1917">TECHNO・BLADE</div></div><div class="txt"><h3>TECHNO・BLADE</h3><p class="by">Wine</p><p class="about">電脳空間のウイルスを曲の拍に合わせて斬り払う3Dリズムアクション。必殺技「電刃・零閃」で時を止めて一掃。</p><div class="meta"><span>Unity</span><span>想定 3分</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<a class="work" href="https://unityroom.com/games/aun-5min" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 4</span><img src="/events/aigamejam-2026/img/works/aun-5min.png" alt="あうんの５ごびょう" width="480" height="480" loading="lazy"></div><div class="txt"><h3>あうんの５ごびょう</h3><p class="by">焼き鳥@まのさば</p><p class="about">テーマ「あう」から連想した「阿吽」が題材。</p><div class="meta"><span>Unity</span><span>想定 3分</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<a class="work" href="https://unityroom.com/games/fukou_buster" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 5</span><div class="ph" style="background:url(/events/aigamejam-2026/img/ink/splat-orange.svg) center/150% no-repeat,#1b1917">ふこうバスター</div></div><div class="txt"><h3>ふこうバスター</h3><p class="by">ShumaAizu</p><div class="meta"><span>Godot</span><span>想定 3分</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<a class="work" href="https://unityroom.com/games/prince_and_princess" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 6</span><div class="ph" style="background:url(/events/aigamejam-2026/img/ink/splat-lime2.svg) center/150% no-repeat,#1b1917">王子と姫の島(仮)</div></div><div class="txt"><h3>王子と姫の島(仮)</h3><p class="by">稲村蒼稀</p><div class="meta"><span>Godot</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<a class="work" href="https://unityroom.com/games/gold-rush-jackpot-test" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 7</span><img src="/events/aigamejam-2026/img/works/gold-rush-jackpot-test.png" alt="Gold Rush Jackpot" width="480" height="480" loading="lazy"></div><div class="txt"><h3>Gold Rush Jackpot</h3><p class="by">Mitsuki Katou</p><p class="about">金鉱のメダルプッシャーでメダルを集め、返済ノルマの達成を目指す。</p><div class="meta"><span>Unity</span><span>想定 3分</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<a class="work" href="https://unityroom.com/games/werpon_meets_you" target="_blank" rel="noopener"><div class="shot"><span class="tag">個人参加</span><img src="/events/aigamejam-2026/img/works/werpon_meets_you.png" alt="Weapon meets you" width="480" height="480" loading="lazy"></div><div class="txt"><h3>Weapon meets you</h3><p class="by">工藤僚馬</p><p class="about">ドーパミンを出すことがモットーのハクスラ。キャラは個人IP「かなかな族」。</p><div class="meta"><span>Godot</span><span>想定 1時間</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<a class="work" href="https://unityroom.com/games/kaikyu-josho" target="_blank" rel="noopener"><div class="shot"><span class="tag">番外</span><img src="/events/aigamejam-2026/img/works/kaikyu-josho.gif" alt="階級上昇ダンジョン" width="480" height="480" loading="lazy"></div><div class="txt"><h3>階級上昇ダンジョン</h3><p class="by">kokuren(メンター)</p><p class="about">村人1人から30階層を登るリアルタイム編成オートバトルRPG。仲間は「であい」で加わり、出会った場所で「格」が決まる。</p><div class="meta"><span>Godot</span><span>想定 30分(10倍速で約3分)</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+    </div>
+  </div>
+</section>
+<section id="about" class="s-about">
+  <div class="wrap grid2">
+    <h2>大作はいらない。<br>面白さの芯を、<br>遊べる形に。</h2>
+    <div class="body-copy">
+      <p>開会で発表されるテーマに沿って、1〜数分で遊べる小さなゲームを1本作りきります。コード・絵・音・文章は、AIに手伝ってもらってOK。</p>
+      <p>チームは当日、会場で組みます。完成しなくても、途中までのものを発表できます。</p>
+      <p class="sub">大学生・専門学生・中高生・社会人、誰でも参加できます。</p>
+    </div>
+  </div>
+</section>
+<section id="day" class="s-day">
+  <div class="wrap grid2">
+    <div><h2>当日の流れ</h2><p class="sub">朝に集まって、夜にはみんなのゲームで遊んでいます。テーマは開会で発表します。</p></div>
+    <ol class="stages"><li class=""><time>9:00</time><div><b>受付</b><span>名札をお渡しします</span></div></li>
+<li class="hot"><time>9:40</time><div><b>開会・テーマ発表</b><span>ルールの説明・テーマ発表</span></div></li>
+<li class=""><time>10:00</time><div><b>制作スタート</b><span>アイデア出し・チーム作りから</span></div></li>
+<li class=""><time>12:00</time><div><b>企画書を提出</b><span>かんたんなものでOK。昼食は作りながらで</span></div></li>
+<li class=""><time>17:00</time><div><b>制作終了・作品提出</b><span>15時に「動く」、17時に「遊べる」が目標</span></div></li>
+<li class=""><time>17:20</time><div><b>スポンサー紹介</b><span>協賛のみなさんを動画で紹介します</span></div></li>
+<li class=""><time>17:25</time><div><b>最終発表</b><span>1チーム5分+フィードバック3分</span></div></li>
+<li class=""><time>18:40</time><div><b>審査員からの総括</b><span>審査員のみなさんから、今日の作品全体へのコメント</span></div></li>
+<li class=""><time>19:00</time><div><b>試遊会</b><span>全作品をみんなで遊びます。審査員から直接フィードバック</span></div></li>
+<li class="hot"><time>20:00</time><div><b>懇親会</b><span>お寿司と飲み物を用意しています</span></div></li></ol>
+  </div>
+</section>
+<section class="s-info">
+  <div class="wrap">
+    <div class="date-main">
+      <p class="date-label">本番</p>
+      <p class="big date-big">11.29 SUN</p>
+      <p class="date-sub">9:00〜21:00 ／ 北海道大学 エンレイソウ 2F 第一会議室</p>
+    </div>
+    <div class="grid2 cards">
+      <div class="card"><h3>事前オンライン講座(本番の9日前)</h3><p class="big">11.20 FRI 20:00</p><p>Discordで、AIでブラウザゲームを15分で作る実演をします。有料プランの選び方と準備、当日の流れも説明します。</p><p class="sub">録画と資料が残るので、あとから見ても大丈夫です。</p></div>
+      <div class="card card-accent"><h3>AIの有料プランは必須・補助あり</h3><p class="big">¥1,500</p><p>1日で作りきるために、AIの有料プラン(Claude Pro・ChatGPT Plusなど)の契約が必要です。契約した方には1,500円を補助します。</p><p class="sub">イベントのあと、Discordに貼るアンケート(Googleフォーム)にAIの領収書と振込先(口座番号、PayPayなら電話番号かID)を入力した方に、振込かPayPayでお送りします。</p></div>
+    </div>
+    <div class="grid2" style="margin-top:56px">
+      <div><h3>持ち物</h3><ul class="list"><li>ノートPC(必須)と電源アダプタ</li><li>ゲームエンジン(Godot か Unity)をインストール済みのPC</li><li>AIの有料プランを契約したアカウント</li><li>昼食・飲み物</li></ul></div>
+      <div><h3>作るもの</h3><ul class="list"><li>テーマに沿った、1〜数分で遊べる小さなゲーム</li><li>ゲームエンジンは Godot か Unity がおすすめ(ブラウザ向けに書き出すと、試遊会でみんなが遊べます)</li><li>既存作品のキャラクターは使わない</li></ul></div>
+    </div>
+  </div>
+</section>
+<section id="crew" class="s-crew">
+  <div class="wrap">
+    <div class="grid2 org">
+      <img class="org-photo" src="/events/aigamejam-2026/img/gamma.jpg" alt="Gammaの活動の様子(顔にはモザイク処理をしています)" width="640" height="480">
+      <div>
+        <h2>運営・審査員・メンター</h2>
+        <h3>主催:北海道大学ゲーム制作サークル Gamma</h3>
+        <p class="sub">北大の学生を中心に、ゲームを作ったり遊んだりしているサークルです。</p>
+        <h3 style="margin-top:22px">協賛</h3>
+        <img class="sponsor-logo" src="/events/aigamejam-2026/img/il-logo.svg" alt="infiniteloop" width="194" height="58">
+        <p class="sub">株式会社インフィニットループ:札幌に本社を置き、ゲーム・VR/AR・Webサービス開発などを手がけるIT企業です。</p>
+        <div class="sponsor-sub">
+          <img class="sponsor-logo-sm" src="/events/aigamejam-2026/img/eques-logo.png" alt="EQUES" width="817" height="256">
+          <img class="sponsor-logo-sm" src="/events/aigamejam-2026/img/todai-weekend-logo.png" alt="東大発起業weekend" width="750" height="221">
+          <img class="sponsor-logo-sm" src="/events/aigamejam-2026/img/smileboom-logo.png" alt="スマイルブーム" width="265" height="77">
+        </div>
+        <p class="sub">株式会社EQUES:東京大学松尾研究室発のスタートアップ。北海道支社を拠点に、札幌でAIに触れ、自らの手で新しいものを生み出す挑戦を応援しています。</p>
+        <p class="sub">アイデアを、3日で終わらせない。東大発起業weekendは、72時間でMVPを作るイベントを起点に、作り続ける人が集まるコミュニティです。メンターとの壁打ち、仲間との開発、VCとの接点。学生がプロダクトと起業に向かって走り続けられる場所です。</p>
+        <p class="sub">株式会社スマイルブーム:札幌に本社を置くゲーム会社です。「北の大地 札幌から “おもしろ・愉快” 届けます」を掲げ、Nintendo Switch の『プチコン4』をはじめとする「プチコン」シリーズや、『SMILE GAME BUILDER』『RPG Developer Bakin』など、ゲームを作るためのツールを数多く手がけています。未来のクリエイターを応援する会社として、このゲームジャムにご協賛いただきました。代表取締役の小林貴樹さんに、審査員としてご参加いただきます。</p>
+        <p class="sub"><span class="sponsor-name">個人協賛:中島 憲一郎 様</span>(株式会社NTTデータMSE)。審査員としてもご参加いただきます。</p>
+      </div>
+    </div>
+    <div class="grid3 people"><article class="person"><img class="face" src="/events/aigamejam-2026/img/kociden_face.jpg" alt="kociden" width="320" height="320"><p class="role">イベントリーダー</p><h3>kociden</h3><p class="desc">北海道大学 工学部3年(休学中)。VRゲーム制作やVR関連の仕事に取り組んできました。札幌にも「作り始め、仲間と出会い、完成まで進める」入口を増やしたくて、このイベントの企画・リーダーをしています。</p></article>
+<article class="person"><img class="face" src="/events/aigamejam-2026/img/kishimoto.jpg" alt="岸本 悠佑 さん" width="320" height="320"><p class="role">審査員</p><h3>岸本 悠佑 さん</h3><p class="desc">株式会社EQUES(東大松尾研発スタートアップ)北海道支社長。札幌すごいAI会 代表。ご家族のご都合により、当日は欠席となりました。</p></article>
+<article class="person"><img class="logo" src="/events/aigamejam-2026/img/il-logo.svg" alt="インフィニットループ" width="320" height="320"><p class="role">審査員・メンター</p><h3>インフィニットループ</h3><p class="desc">松井健太郎会長が参加します。</p></article>
+<article class="person"><img class="face" src="/events/aigamejam-2026/img/kokuren.jpg" alt="kokuren さん" width="320" height="320"><p class="role">メンター</p><h3>kokuren さん</h3><p class="desc">医師・AIクリエイター。AIを用いたゲーム開発や作曲、MV制作を行っており、過去に人工音声モデルの開発も手がけました。</p></article>
+<article class="person"><img class="face" src="/events/aigamejam-2026/img/atamol.jpg" alt="Atamol さん" width="320" height="320"><p class="role">メンター</p><h3>Atamol さん</h3><p class="desc">リバースエンジニア。エンジニア歴12年。AIを使いこなした結果、もうコードを書くのをやめました。</p></article>
+<article class="person"><img class="logo" src="/events/aigamejam-2026/img/smileboom-logo.png" alt="スマイルブーム" width="265" height="77"><p class="role">審査員</p><h3>小林 貴樹 さん</h3><p class="desc">株式会社スマイルブーム 代表取締役。</p></article>
+<article class="person"><div class="tbd" aria-hidden="true">中</div><p class="role">審査員</p><h3>中島 憲一郎 さん</h3><p class="desc">株式会社NTTデータMSE。個人としてご協賛いただきました。</p></article></div>
+  </div>
+</section>
+<section id="faq" class="s-faq">
+  <div class="wrap grid2"><h2>よくある質問</h2><div><details><summary>プログラミングができなくても参加できますか?</summary><p>できます。事前講座で、コードを書かずにAIでゲームを作る方法を見せます。</p></details>
+<details><summary>1人で参加しても大丈夫ですか?</summary><p>大丈夫です。チームは当日、会場で組みます。</p></details>
+<details><summary>AIの有料プランは必要ですか?</summary><p>必要です。無料版では1日で作りきるのが難しいため、Claude Pro・ChatGPT Plusなどの有料プランを契約して参加してください。契約した方には1,500円を補助します。</p></details>
+<details><summary>完成しなかったらどうなりますか?</summary><p>途中までのものでも発表できます。</p></details>
+<details><summary>中高生でも参加できますか?</summary><p>できます。18歳未満の方は保護者の同意を得てから参加してください。使えるAIは事前講座で案内します。</p></details></div></div>
+</section>
+<section class="s-final">
+  <div class="wrap">
+    <h2>11.29、北大で<br>ぶちまけよう。</h2>
+    <p>参加無料・定員20名。申し込むとDiscordの招待リンクが届きます。</p>
+    <a class="cta" href="https://connpass.com/event/409586/">connpassで申し込む</a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">主催:北海道大学ゲーム制作サークル Gamma ／ #AIGamejamSapporo</div></footer>
+</body>
+</html>
