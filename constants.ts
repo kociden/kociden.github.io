@@ -51,6 +51,8 @@ export const SKILLS: SkillGroup[] = [
 export const HOT_SKILLS = ['Claude Code', 'Codex (ChatGPT)'];
 
 // 主催・運営するイベント（先頭が「次のミッション」としてホームに出る）
+// 新しいイベントは先頭に足す。イベントのページは public/events/<slug>/index.html に置き、page に '/events/<slug>/' を書く
+// （画像などはそのフォルダの中に。終わったら作品をそのページにのせると、カードのボタンがそちらへ変わる）
 export const EVENTS: EventItem[] = [
   {
     title: 'AI Gamejam Sapporo@北大',
@@ -67,6 +69,7 @@ export const EVENTS: EventItem[] = [
     hashtag: '#AIGamejamSapporo',
     image: '/assets/aigamejam-2026.webp',
     url: 'https://gamma.connpass.com/event/409586/',
+    page: '/events/aigamejam-2026/',
   },
 ];
 

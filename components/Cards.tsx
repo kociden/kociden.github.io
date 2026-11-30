@@ -114,13 +114,18 @@ export function EventCard({ ev, h: Tag = 'h3' }: { ev: EventItem; h?: H }) {
           <p className="ev-sum">{ev.summary}</p>
           <p className="ev-hash">{ev.hashtag}</p>
           <div className="ev-foot">
-            <a
-              className="cta" href={ev.url} target="_blank" rel="noopener"
-              // リンク自体は通常どおり新しいタブで開く。こちらのタブではカットインだけ流す
-              onClick={() => { if (!reduced()) void cutin({ big: ev.title, kick: '参加登録へ' }); }}
-            >
-              connpass で参加登録<span className="ext">別タブ</span><span className="vh">（新しいタブで開きます）</span>
-            </a>
+            {c.state === 'done' && ev.page ? (
+              // 終わったイベントは、作品をのせたイベントのページへ（静的ページなのでふつうのリンクで開く）
+              <a className="cta" href={ev.page}>イベントのページと作品を見る</a>
+            ) : (
+              <a
+                className="cta" href={ev.url} target="_blank" rel="noopener"
+                // リンク自体は通常どおり新しいタブで開く。こちらのタブではカットインだけ流す
+                onClick={() => { if (!reduced()) void cutin({ big: ev.title, kick: '参加登録へ' }); }}
+              >
+                connpass で参加登録<span className="ext">別タブ</span><span className="vh">（新しいタブで開きます）</span>
+              </a>
+            )}
           </div>
         </div>
       </article>

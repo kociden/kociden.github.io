@@ -86,7 +86,8 @@ export interface EventItem {
   summary: string;
   hashtag: string;
   image: string;
-  url: string;
+  url: string;          // 参加登録（connpass など）
+  page?: string;        // イベントのページ（public/events/<slug>/ に置いた静的ページ）。終わったあとはこちらへ案内する
 }
 
 // 開発中・発売済みのゲーム（/games/<slug>/ に紹介ページができる）
