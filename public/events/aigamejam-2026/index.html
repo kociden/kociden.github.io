@@ -145,6 +145,9 @@ footer{padding:28px 0 48px;color:var(--fog);font-size:13px}
 .s-works{padding-top:40px;background:url(/events/aigamejam-2026/img/ink/splat-orange.svg) right -90px top 40px/300px no-repeat,var(--ink)}
 .s-works .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:36px}
 .s-works h2{margin:0}
+.s-works .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.s-works .head p.theme{display:inline-flex;align-items:baseline;gap:10px;color:var(--paper);font-weight:900;border:2px solid var(--lime);border-radius:999px;padding:4px 18px 6px}
+.s-works .theme b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;color:var(--lime)}
 .s-works .head p{margin:0;color:var(--fog)}
 .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px}
 .work{position:relative;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:4px;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
@@ -190,7 +193,7 @@ a.work:hover{transform:rotate(-1.5deg) scale(1.03)}
 <main>
 <section id="works" class="s-works">
   <div class="wrap">
-    <div class="head"><h2>作品</h2><p>11月29日に作られたゲーム。押すと unityroom で、ブラウザのまま遊べます。</p></div>
+    <div class="head"><div class="ttl"><h2>作品</h2><p class="theme">テーマ<b>「あう」</b></p></div><p>11月29日に作られたゲーム。押すと unityroom で、ブラウザのまま遊べます。</p></div>
     <div class="works">
 <a class="work" href="https://unityroom.com/games/oh-sumo" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 1</span><img src="/events/aigamejam-2026/img/works/oh-sumo.png" alt="Oh！相撲" width="480" height="480" loading="lazy"></div><div class="txt"><h3>Oh！相撲</h3><p class="by">noko</p><p class="about">上から見た土俵で相手を押し出す、オットセイと力士の2D対戦相撲。寿司職人が投げる寿司で回復。CPU戦も2人対戦も。</p><div class="meta"><span>Godot</span><span>想定 3分</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
 <div class="work soon"><div class="shot"><span class="tag">TEAM 2</span><div class="ph">後日公開</div></div><div class="txt"><h3>後日公開</h3><p class="by">公開までしばらくお待ちください</p></div></div>
@@ -199,8 +202,8 @@ a.work:hover{transform:rotate(-1.5deg) scale(1.03)}
 <a class="work" href="https://unityroom.com/games/fukou_buster" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 5</span><div class="ph" style="background:url(/events/aigamejam-2026/img/ink/splat-orange.svg) center/150% no-repeat,#1b1917">ふこうバスター</div></div><div class="txt"><h3>ふこうバスター</h3><p class="by">ShumaAizu</p><div class="meta"><span>Godot</span><span>想定 3分</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
 <a class="work" href="https://unityroom.com/games/prince_and_princess" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 6</span><div class="ph" style="background:url(/events/aigamejam-2026/img/ink/splat-lime2.svg) center/150% no-repeat,#1b1917">王子と姫の島(仮)</div></div><div class="txt"><h3>王子と姫の島(仮)</h3><p class="by">稲村蒼稀</p><div class="meta"><span>Godot</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
 <a class="work" href="https://unityroom.com/games/gold-rush-jackpot-test" target="_blank" rel="noopener"><div class="shot"><span class="tag">TEAM 7</span><img src="/events/aigamejam-2026/img/works/gold-rush-jackpot-test.png" alt="Gold Rush Jackpot" width="480" height="480" loading="lazy"></div><div class="txt"><h3>Gold Rush Jackpot</h3><p class="by">Mitsuki Katou</p><p class="about">金鉱のメダルプッシャーでメダルを集め、返済ノルマの達成を目指す。</p><div class="meta"><span>Unity</span><span>想定 3分</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
-<a class="work" href="https://unityroom.com/games/werpon_meets_you" target="_blank" rel="noopener"><div class="shot"><span class="tag">個人参加</span><img src="/events/aigamejam-2026/img/works/werpon_meets_you.png" alt="Weapon meets you" width="480" height="480" loading="lazy"></div><div class="txt"><h3>Weapon meets you</h3><p class="by">工藤僚馬</p><p class="about">ドーパミンを出すことがモットーのハクスラ。キャラは個人IP「かなかな族」。</p><div class="meta"><span>Godot</span><span>想定 1時間</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
-<a class="work" href="https://unityroom.com/games/kaikyu-josho" target="_blank" rel="noopener"><div class="shot"><span class="tag">番外</span><img src="/events/aigamejam-2026/img/works/kaikyu-josho.gif" alt="階級上昇ダンジョン" width="480" height="480" loading="lazy"></div><div class="txt"><h3>階級上昇ダンジョン</h3><p class="by">kokuren(メンター)</p><p class="about">村人1人から30階層を登るリアルタイム編成オートバトルRPG。仲間は「であい」で加わり、出会った場所で「格」が決まる。</p><div class="meta"><span>Godot</span><span>想定 30分(10倍速で約3分)</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<a class="work" href="https://unityroom.com/games/werpon_meets_you" target="_blank" rel="noopener"><div class="shot"><span class="tag">飛び入り</span><img src="/events/aigamejam-2026/img/works/werpon_meets_you.png" alt="Weapon meets you" width="480" height="480" loading="lazy"></div><div class="txt"><h3>Weapon meets you</h3><p class="by">工藤僚馬</p><p class="about">ドーパミンを出すことがモットーのハクスラ。キャラは個人IP「かなかな族」。</p><div class="meta"><span>Godot</span><span>想定 1時間</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
+<a class="work" href="https://unityroom.com/games/kaikyu-josho" target="_blank" rel="noopener"><div class="shot"><span class="tag">飛び入り</span><img src="/events/aigamejam-2026/img/works/kaikyu-josho.gif" alt="階級上昇ダンジョン" width="480" height="480" loading="lazy"></div><div class="txt"><h3>階級上昇ダンジョン</h3><p class="by">kokuren</p><p class="about">村人1人から30階層を登るリアルタイム編成オートバトルRPG。仲間は「であい」で加わり、出会った場所で「格」が決まる。</p><div class="meta"><span>Godot</span><span>想定 30分(10倍速で約3分)</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
     </div>
   </div>
 </section>
