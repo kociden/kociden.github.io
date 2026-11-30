@@ -167,12 +167,22 @@ a.work:hover{transform:rotate(-1.5deg) scale(1.03)}
 .work.soon .shot{background:repeating-linear-gradient(45deg,#1b1917 0 12px,transparent 12px 24px)}
 .work.soon .shot .ph{color:var(--fog)}
 .work.soon .by{color:var(--fog)}
+/* 当日の様子(イベント後に追加) */
+.s-photos{padding-top:30px}
+.s-photos h2{margin:0 0 28px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:14px;margin:0;padding:0;list-style:none}
+.photos li{position:relative;margin:0;overflow:hidden;border-radius:4px;background:#1b1917;aspect-ratio:4/3}
+.photos li.wide{grid-column:span 2}
+.photos li.hero-photo{grid-column:1/-1;aspect-ratio:16/9}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;left:10px;bottom:10px;background:var(--ink);color:var(--paper);font-weight:700;font-size:13px;padding:2px 10px}
+@media (max-width:720px){.photos{grid-template-columns:1fr 1fr;gap:8px}.photos li.wide{grid-column:1/-1}.photos figcaption{font-size:11px}}
 </style>
 </head>
 <body class="ink">
 <div class="wrap top">
   <a class="logo" href="#">AI Gamejam Sapporo@北大</a>
-  <nav><a href="#works">作品</a><a href="#about">イベントについて</a><a href="#day">当日の流れ</a><a href="#crew">運営・審査員</a><a href="#faq">よくある質問</a></nav>
+  <nav><a href="#works">作品</a><a href="#photos">当日の様子</a><a href="#about">イベントについて</a><a href="#day">当日の流れ</a><a href="#crew">運営・審査員</a><a href="#faq">よくある質問</a></nav>
 </div>
 <header class="hero">
   <div class="wrap hero-inner">
@@ -205,6 +215,24 @@ a.work:hover{transform:rotate(-1.5deg) scale(1.03)}
 <a class="work" href="https://unityroom.com/games/werpon_meets_you" target="_blank" rel="noopener"><div class="shot"><span class="tag">飛び入り</span><img src="/events/aigamejam-2026/img/works/werpon_meets_you.png" alt="Weapon meets you" width="480" height="480" loading="lazy"></div><div class="txt"><h3>Weapon meets you</h3><p class="about">ドーパミンを出すことがモットーのハクスラ。キャラは個人IP「かなかな族」。</p><div class="meta"><span>Godot</span><span>想定 1時間</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
 <a class="work" href="https://unityroom.com/games/kaikyu-josho" target="_blank" rel="noopener"><div class="shot"><span class="tag">飛び入り</span><img src="/events/aigamejam-2026/img/works/kaikyu-josho.gif" alt="階級上昇ダンジョン" width="480" height="480" loading="lazy"></div><div class="txt"><h3>階級上昇ダンジョン</h3><p class="about">村人1人から30階層を登るリアルタイム編成オートバトルRPG。仲間は「であい」で加わり、出会った場所で「格」が決まる。</p><div class="meta"><span>Godot</span><span>想定 30分(10倍速で約3分)</span><span class="go">unityroomで遊ぶ ↗</span></div></div></a>
     </div>
+  </div>
+</section>
+<section id="photos" class="s-photos">
+  <div class="wrap">
+    <h2>当日の様子</h2>
+    <ul class="photos">
+<li class="hero-photo"><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/group.jpg" alt="みんなで「あう」の三角"><figcaption>みんなで「あう」の三角</figcaption></figure></li>
+<li><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/venue.jpg" alt="朝。エンレイソウ 第一会議室" loading="lazy"><figcaption>朝。エンレイソウ 第一会議室</figcaption></figure></li>
+<li><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/dev1.jpg" alt="チームで相談しながら" loading="lazy"><figcaption>チームで相談しながら</figcaption></figure></li>
+<li><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/dev2.jpg" alt="当日の様子" loading="lazy"></figure></li>
+<li class="wide"><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/dev3.jpg" alt="AIと一緒に、ひたすら作る" loading="lazy"><figcaption>AIと一緒に、ひたすら作る</figcaption></figure></li>
+<li><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/dev4.jpg" alt="当日の様子" loading="lazy"></figure></li>
+<li class="wide"><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/play1.jpg" alt="夜の試遊会" loading="lazy"><figcaption>夜の試遊会</figcaption></figure></li>
+<li><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/play2.jpg" alt="当日の様子" loading="lazy"></figure></li>
+<li><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/play3.jpg" alt="当日の様子" loading="lazy"></figure></li>
+<li><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/play4.jpg" alt="審査員も実際に遊ぶ" loading="lazy"><figcaption>審査員も実際に遊ぶ</figcaption></figure></li>
+<li><figure style="margin:0;height:100%"><img src="/events/aigamejam-2026/img/photos/play5.jpg" alt="当日の様子" loading="lazy"></figure></li>
+    </ul>
   </div>
 </section>
 <section id="about" class="s-about">
