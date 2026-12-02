@@ -20,7 +20,7 @@ function Hero() {
     <header className="hero">
       <div className="wrap hero-grid">
         <div>
-          <p className="hello">{PROFILE.role} ・ 札幌</p>
+          <p className="hello">{PROFILE.role} ・ <span style={{ display: 'inline-block' }}>北海道大学 工学部</span></p>
           <h1 className="name" tabIndex={-1} data-focus="">{PROFILE.handle}</h1>
           <p className="tagline">{PROFILE.tagline}</p>
           <p className="intro">{PROFILE.bio} いまは{PROFILE.now}。</p>
