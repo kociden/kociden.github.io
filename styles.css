@@ -363,6 +363,14 @@ kbd { font-family: var(--hud); font-size: 16px; line-height: 1.2; border: 1.5px 
 .ev-cd .l { font-weight: 900; font-size: 14px; width: 100%; color: var(--gry); }
 .ev-cd b { font-family: var(--hud); font-weight: 600; font-size: clamp(64px, 7vw, 96px); line-height: .8; color: var(--cy); font-variant-numeric: tabular-nums; }
 .ev-cd small { font-weight: 900; font-size: 16px; margin-right: 10px; }
+.ev-stats b { font-size: clamp(54px, 6vw, 84px); }
+.ev-photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ev-photos li { background: #222; border: 3px solid var(--wht); }
+.ev-photos li:nth-child(odd) { transform: rotate(-1.5deg); }
+.ev-photos li:nth-child(even) { transform: rotate(1.2deg); }
+.ev-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ev-more { font-weight: 900; color: var(--wht); text-decoration: underline; text-decoration-color: var(--blk); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.ev-more:hover { color: var(--blk); }
 .ev-tagline { font-family: var(--lat); font-size: clamp(20px, 2vw, 26px); color: var(--wht); line-height: 1.1; word-break: break-all; }
 .ev-body { position: relative; padding: clamp(22px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(26px, 3vw, 40px) clamp(8px, 1vw, 16px); }
 .ev-role { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-weight: 900; font-size: 14px; }
@@ -644,6 +652,10 @@ a.log-card:hover .log-title { color: var(--wht); text-decoration: underline; tex
 .nd-body li { margin: .25em 0; }
 .nd-body li::marker { color: var(--red); }
 .nd-body strong { color: var(--wht); background: linear-gradient(transparent 62%, var(--red-d) 62%); }
+.nd-gallery { list-style: none; margin: 0 0 1.4em; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.nd-gallery li { margin: 0 !important; }
+.nd-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 3px solid var(--wht); }
+.nd-gallery figcaption { font-size: 13px; line-height: 1.5; margin-top: 4px; color: var(--gry); }
 .nd-body a { color: var(--wht); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .nd-body a:hover { color: var(--red); }
 .nd-foot { margin-top: 30px; }

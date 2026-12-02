@@ -26,14 +26,16 @@ function HudBox() {
       </div>
       {EV && c ? (
         <div className="hb-mis">
-          <span className="hb-l">次のミッション</span>
+          <span className="hb-l">{c.state === 'done' && EV.report ? 'ミッション完了' : '次のミッション'}</span>
           <p className="hb-mis-name">{EV.title}</p>
-          {c.state === 'soon' ? (
+          {c.state === 'done' && EV.report ? (
+            <p className="hb-cd"><b>{EV.report.participants}</b><small>人</small><b className="s">{EV.report.works}</b><small>本</small></p>
+          ) : c.state === 'soon' ? (
             <p className="hb-cd"><b>{c.d}</b><small>日</small><b className="s">{pad(c.h)}</b><small>時間</small><b className="s">{pad(c.m)}</b><small>分</small></p>
           ) : (
             <p className="hb-cd"><small>{c.state === 'live' ? 'ただいま開催中' : '開催終了'}</small></p>
           )}
-          <Link className="hb-go" href="/events/">{EV.date} 開催・詳細を見る</Link>
+          <Link className="hb-go" href={c.state === 'done' && EV.report?.news ? EV.report.news : '/events/'}>{EV.date} 開催・{c.state === 'done' && EV.report ? '開催報告を見る' : '詳細を見る'}</Link>
         </div>
       ) : null}
     </div>

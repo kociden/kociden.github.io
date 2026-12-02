@@ -88,6 +88,18 @@ export interface EventItem {
   image: string;
   url: string;          // 参加登録（connpass など）
   page?: string;        // イベントのページ（public/events/<slug>/ に置いた静的ページ）。終わったあとはこちらへ案内する
+  report?: EventReport; // 終わったあとの実績（あれば、カードが告知から実績の表示に変わる）
+}
+
+export interface EventReport {
+  participants: number; // 参加した人数
+  works: number;        // できた作品の数
+  theme?: string;       // お題
+  subtitle?: string;    // 開催後の見出し（告知の subtitle の代わりに出す）
+  summary: string;      // 開催後のひとこと（告知の summary の代わりに出す）
+  image: string;        // カードの写真（660x270）
+  photos: { src: string; alt: string }[]; // カードの下に並べる当日の写真（3〜4枚）
+  news?: string;        // 開催報告のログ（/news/<id>/）
 }
 
 // 開発中・発売済みのゲーム（/games/<slug>/ に紹介ページができる）
