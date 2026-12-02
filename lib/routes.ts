@@ -16,7 +16,7 @@ export type Route =
   | { name: 'newsDetail'; id: string }
   | { name: 'notFound' };
 
-/** ヘッダーのタブ。順番は Q / E キーの移動順 */
+/** ヘッダーのタブ */
 export type TabId = 'home' | 'events' | 'works' | 'lt' | 'news';
 
 export const realTalks = TALKS.filter((t) => !t.placeholder);

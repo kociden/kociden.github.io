@@ -2,12 +2,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { findTalk } from '../../lib/routes';
 import { pad, reduced } from '../../lib/util';
 import type { Talk } from '../../types';
-import { Chips, Ransom } from '../Deco';
+import { Chips } from '../Deco';
 import { Link, useSite } from '../SiteContext';
 import { Missing } from './Lists';
 
 type Dir = 'next' | 'prev';
-/** 表示中の画像レイヤー。dir があるものはワイプで入ってくる途中 */
+/** 表示中の画像レイヤー。dir があるものはフェードで入ってくる途中 */
 interface Layer { key: number; idx: number; dir: Dir | null }
 
 function Viewer({ t }: { t: Talk }) {
@@ -32,7 +32,7 @@ function Viewer({ t }: { t: Talk }) {
     curRef.current = i;
     setCur(i);
     if (reduced()) { setLayers([{ key: ++keyRef.current, idx: i, dir: null }]); return; }
-    // 前のワイプが途中なら即座に完了させ、その上に新しいレイヤーを重ねる
+    // 前のフェードが途中なら即座に完了させ、その上に新しいレイヤーを重ねる
     setLayers((ls) => {
       const top = ls[ls.length - 1];
       return [{ ...top, dir: null }, { key: ++keyRef.current, idx: i, dir }];
@@ -60,10 +60,9 @@ function Viewer({ t }: { t: Talk }) {
     return () => { if (keys.viewer === v) keys.viewer = null; };
   }, [keys, go, navigate]);
 
-  const top = layers[layers.length - 1];
   return (
     <section className="viewer" aria-label="スライド" id="viewer">
-      <div className="screen">
+      <div className="sticker screen">
         <div className="slide-wrap">
           {layers.map((l) => (
             <img
@@ -73,16 +72,15 @@ function Viewer({ t }: { t: Talk }) {
               onAnimationEnd={l.dir ? () => finish(l.key) : undefined}
             />
           ))}
-          {top.dir ? <i key={`e${top.key}`} className={`slide-edge ${top.dir}`} /> : null}
         </div>
       </div>
       <div className="ctrl">
-        <button className="btn nav-btn" type="button" aria-label="前のスライド" aria-disabled={cur === 0} onClick={() => go(curRef.current - 1)}><span>◀ 前へ</span></button>
+        <button className="btn sub nav-btn" type="button" aria-label="前のスライド" aria-disabled={cur === 0} onClick={() => go(curRef.current - 1)}>前へ</button>
         <p className="count" aria-live="polite"><span className="vh">スライド </span><b>{pad(cur + 1)}</b> / {pad(n)}</p>
         <div className="segs" aria-hidden="true">
           {t.slides.map((s, i) => <i key={s} className={i === cur ? 'on' : i < cur ? 'past' : ''} />)}
         </div>
-        <button className="btn nav-btn" type="button" aria-label="次のスライド" aria-disabled={cur === n - 1} onClick={() => go(curRef.current + 1)}><span>次へ ▶</span></button>
+        <button className="btn nav-btn" type="button" aria-label="次のスライド" aria-disabled={cur === n - 1} onClick={() => go(curRef.current + 1)}>次へ</button>
       </div>
       <div className="thumbs" role="group" aria-label="スライド一覧" ref={strip}>
         {t.slides.map((s, i) => (
@@ -105,16 +103,16 @@ export default function LtDetail({ slug }: { slug: string }) {
     return <Missing back="/lt/" backLabel="LT 一覧に戻る" title="この LT はまだ読めません" text="準備中か、アドレスが間違っているようです。" cta="一覧から選ぶ" />;
   }
   return (
-    <article className="talk">
-      <Link className="back" href="/lt/"><span>LT 一覧に戻る</span></Link>
-      <div className="talk-head">
+    <article className="wrap page talk">
+      <Link className="back" href="/lt/">LT 一覧に戻る</Link>
+      <div className="gm-head">
         <div>
-          <p className="talk-meta"><time>{t.date}</time>{t.event ? <span>{t.event}</span> : null}<span>{t.minutes}分</span></p>
-          <h1 className="talk-title" tabIndex={-1} data-focus=""><Ransom text={t.title} seed={31} /></h1>
-          <p className="talk-sub">{t.subtitle}</p>
+          <p className="talk-meta"><time>{t.date}</time>{t.event ? `　${t.event}で登壇` : ''}　{t.minutes}分</p>
+          <h1 className="gm-title" tabIndex={-1} data-focus="">{t.title}</h1>
+          <p className="gm-catch">{t.subtitle}</p>
           <Chips list={t.tags} label="タグ" />
         </div>
-        <section className="talk-summary" aria-labelledby="h-sum"><h2 id="h-sum">概要</h2><p>{t.summary}</p></section>
+        <section className="sticker gm-story" aria-labelledby="h-sum"><h2 id="h-sum">概要</h2><p>{t.summary}</p></section>
       </div>
       <Viewer t={t} />
     </article>

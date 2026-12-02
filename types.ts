@@ -97,8 +97,10 @@ export interface EventReport {
   theme?: string;       // お題
   subtitle?: string;    // 開催後の見出し（告知の subtitle の代わりに出す）
   summary: string;      // 開催後のひとこと（告知の summary の代わりに出す）
-  image: string;        // カードの写真（660x270）
-  photos: { src: string; alt: string }[]; // カードの下に並べる当日の写真（3〜4枚）
+  image: string;        // カードの写真（16:9 くらい。左側に高さいっぱいで出す）
+  imageCaption?: string; // 写真の下のひとこと
+  photos: { src: string; alt: string }[]; // イベントのページに並べる当日の写真（3〜4枚）
+  games?: { title: string; image: string }[]; // できたゲーム（カードの下に並べる。画像は 16:10 くらい）
   news?: string;        // 開催報告のログ（/news/<id>/）
 }
 

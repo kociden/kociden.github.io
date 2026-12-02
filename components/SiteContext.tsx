@@ -1,30 +1,16 @@
 import { createContext, forwardRef, useContext, type AnchorHTMLAttributes, type MouseEvent } from 'react';
 
-export interface CutInLabel {
-  big: string;
-  kick?: string;
-}
-
-/** キーボード操作の受け口（ホームのコマンドメニュー / スライドビューア） */
-export interface MenuKeys {
-  list: HTMLElement;
-  move: (d: number) => void;
-  focusSel: () => void;
-}
+/** キーボード操作の受け口（LT のスライドビューア） */
 export interface ViewerKeys {
   go: (d: number) => void;
   back: () => void;
 }
 export interface KeyTargets {
-  menu: MenuKeys | null;
   viewer: ViewerKeys | null;
 }
 
 export interface SiteApi {
   navigate: (href: string) => void;
-  cutin: (label: CutInLabel, mid?: (() => void) | null) => Promise<void>;
-  /** 画面の切り替え（ページ遷移・セクション移動）。対応環境では「割れる」演出、それ以外はカットイン */
-  transit: (label: CutInLabel, mid?: (() => void) | null) => Promise<void>;
   keys: KeyTargets;
 }
 
@@ -36,7 +22,7 @@ export function useSite(): SiteApi {
   return v;
 }
 
-/** サイト内リンク。普通の <a href> だが、左クリックはクライアント側で遷移（カットイン付き） */
+/** サイト内リンク。普通の <a href> だが、左クリックはクライアント側で遷移する */
 export const Link = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>(
   function Link({ onClick, ...props }, ref) {
     const { navigate } = useSite();

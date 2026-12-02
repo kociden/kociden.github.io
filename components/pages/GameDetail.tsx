@@ -1,54 +1,48 @@
-import { useRef } from 'react';
-import { useInkReveal } from '../../lib/inkReveal';
 import { findGame } from '../../lib/routes';
-import type { GameLink } from '../../types';
-import { Burst, Chips, Ransom } from '../Deco';
+import { Chips, Emoji } from '../Deco';
 import { Link } from '../SiteContext';
 import { Missing } from './Lists';
 
-const ICON: Record<GameLink['kind'], string> = { post: 'POST', x: 'X', youtube: '▶', store: 'STORE', demo: 'PLAY' };
-
 export default function GameDetail({ slug }: { slug: string }) {
   const g = findGame(slug);
-  const root = useRef<HTMLElement>(null);
-  useInkReveal(() => root.current);
   if (!g) {
     return <Missing back="/works/" backLabel="ワークスに戻る" title="このゲームのページは見つかりません" text="アドレスが間違っているようです。" cta="制作物を見る" />;
   }
   return (
-    <article className="talk game" ref={root}>
-      <Link className="back" href="/works/"><span>ワークスに戻る</span></Link>
+    <article className="wrap page gm">
+      <Link className="back" href="/works/">ワークスに戻る</Link>
 
-      <div className="gm-hero">
+      <div className="sticker gm-hero">
         <img src={g.hero} alt={`${g.title} ${g.subtitle} のキービジュアル`} width="1920" height="620" />
-        <span className="gm-status">{g.status}</span>
       </div>
 
-      <div className="talk-head">
+      <div className="gm-head">
         <div>
-          <p className="talk-meta"><span className="gm-rel">{g.release}</span><span>{g.genre}</span></p>
-          <h1 className="talk-title" tabIndex={-1} data-focus=""><Ransom text={g.title} seed={41} /></h1>
-          <p className="gm-sub">{g.subtitle}<span lang="en">{g.en}</span></p>
+          <span className="st">{g.status}　{g.release}</span>
+          <h1 className="gm-title" tabIndex={-1} data-focus="">{g.title}</h1>
+          <p className="gm-sub">{g.subtitle}<br /><span lang="en">{g.en}</span></p>
           <p className="gm-catch">{g.catch}</p>
           <Chips list={g.tags} label="使用技術" />
         </div>
-        <section className="talk-summary" aria-labelledby="h-story"><h2 id="h-story">あらすじ</h2><p>{g.story}</p></section>
+        <section className="sticker gm-story" aria-labelledby="h-story">
+          <h2 id="h-story">あらすじ</h2>
+          <p>{g.story}</p>
+        </section>
       </div>
 
-      <dl className="ev-dl gm-dl" data-ink="">
+      <dl className="sticker dl gm-dl">
         <div><dt>ジャンル</dt><dd>{g.genre}</dd></div>
         <div><dt>発売</dt><dd>{g.release}</dd></div>
         <div><dt>対応</dt><dd>{g.platform}</dd></div>
         <div><dt>開発</dt><dd>{g.circle}</dd></div>
-        <div className="w"><dt>担当</dt><dd>{g.role}</dd></div>
+        <div><dt>担当</dt><dd>{g.role}</dd></div>
       </dl>
 
-      <section className="gm-sec" aria-labelledby="h-feat">
-        <h2 className="gm-h" id="h-feat">特長</h2>
+      <section className="sec" aria-labelledby="h-feat">
+        <h2 className="sh" id="h-feat"><Emoji code="1f63c" /><span>特長</span></h2>
         <div className="gm-feats">
-          {g.features.map((f, i) => (
-            <article key={f.t} className="gm-feat" data-ink="">
-              <span className="gm-feat-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          {g.features.map((f) => (
+            <article key={f.t} className="sticker gm-feat">
               <h3>{f.t}</h3>
               <p>{f.d}</p>
             </article>
@@ -57,28 +51,27 @@ export default function GameDetail({ slug }: { slug: string }) {
       </section>
 
       {g.shots.map((s) => (
-        <figure key={s.src} className="nd-photo gm-shot" data-ink="">
+        <figure key={s.src} className="sticker shot">
           <img src={s.src} alt={s.alt} width="1280" height="720" loading="lazy" />
           <figcaption>{s.caption}</figcaption>
         </figure>
       ))}
 
-      <section className="gm-sec" id="follow" aria-labelledby="h-follow">
-        <div className="contact on-red" data-ink="k">
-          <Burst n={14} seed={9} />
-          <div>
-            <h2 className="gm-h gm-h-k" id="h-follow">開発の様子を発信中</h2>
-            <p className="c-lead">新しい画面、PV、体験版のお知らせは X と YouTube で。体験版は準備中です。</p>
-          </div>
-          <div className="c-links">
+      <section className="sec" id="follow" aria-labelledby="h-follow">
+        <div className="sticker contact">
+          <h2 className="sh" id="h-follow"><Emoji code="1f63c" /><span>開発の様子を発信中</span></h2>
+          <p>新しい画面、PV、体験版のお知らせは X と YouTube で。体験版は準備中です。</p>
+          <ul className="follow">
             {g.links.map((l) => (
-              <a key={l.href} className="c-link" href={l.href} target="_blank" rel="noopener">
-                <span className="gm-ico" aria-hidden="true">{ICON[l.kind]}</span>
-                <span className="gm-lt"><small>{l.label}</small><b>{l.text}</b></span>
-                <span className="vh">（新しいタブで開きます）</span>
-              </a>
+              <li key={l.href}>
+                <a className="sticker follow-link" href={l.href} target="_blank" rel="noopener">
+                  <small>{l.label}</small>
+                  <b>{l.text}</b>
+                  <span className="vh">（新しいタブで開きます）</span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </article>
