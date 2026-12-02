@@ -87,6 +87,7 @@ export const EVENTS: EventItem[] = [
       news: '/news/n3/',
       games: [
         { title: 'Oh!相撲', image: '/assets/aigamejam-works/oh-sumo.jpg' },
+        { title: 'Through the Floorboards', image: '/assets/aigamejam-works/floorboards.jpg' },
         { title: 'TECHNO・BLADE', image: '/assets/aigamejam-works/techno-blade.jpg' },
         { title: 'あうんの5ごびょう', image: '/assets/aigamejam-works/aun-5min.jpg' },
         { title: 'ふこうバスター', image: '/assets/aigamejam-works/fukou-buster.jpg' },

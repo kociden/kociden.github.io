@@ -166,7 +166,9 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 .event .btns { margin-top: auto; }
 .games { border-top: var(--line); padding: 18px 22px 22px; background: var(--sky); }
 .games-h { margin: 0 0 10px; font-size: 15px; }
-.games ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.games ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; }
+/* 9本: 広い画面は1列に9つ、狭くなったら3×3（余りを出さない） */
+@media (max-width: 1000px) { .games ul { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 540px; } }
 .games li { background: var(--milk); border: 2.5px solid var(--grape); border-radius: 12px; overflow: hidden; }
 .games img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .games span { display: block; padding: 2px 6px 4px; font-size: 11px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -357,7 +359,7 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .hero { padding-top: 40px; }
   .hero-grid, .event .top, .game, .prof, .gm-head, .goals { grid-template-columns: 1fr; }
-  .games ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .games ul { max-width: none; }
   .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .window { width: min(280px, 82%); margin-top: 30px; }
   .event .ph, .game > img { border-right: 0; border-bottom: var(--line); max-height: 260px; }
