@@ -86,7 +86,7 @@ export function routeMeta(r: Route): PageMeta {
   const base = { image: DEFAULT_IMAGE, path: pathOf(r), type: 'website' as const };
   switch (r.name) {
     case 'home':
-      return { ...base, title: `${PROFILE.handle} | ${PROFILE.brand}`, description: `${PROFILE.handle}（${PROFILE.brand}）のポートフォリオ。${PROFILE.intro}` };
+      return { ...base, title: `${PROFILE.handle} | ${PROFILE.brand}`, description: `${PROFILE.handle}（${PROFILE.brand}）のポートフォリオ。北海道大学 工学部の学生。${PROFILE.intro}` };
     case 'works':
       return { ...base, title: sub('Works'), description: `${PROFILE.handle} がこれまでに手がけた制作物 ${WORKS.length} 件。ゲーム、シミュレータ、VR 空間、自動化ツール。`, image: WORKS[0]?.image ?? DEFAULT_IMAGE };
     case 'lt': {
