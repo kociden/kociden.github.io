@@ -11,7 +11,7 @@ export const PROFILE: Profile = {
   handle: 'kociden',
   school: '北海道大学 工学部 情報学科',
   bio: '高校からゲーム制作をはじめ、今では 2D・3D ゲームから XR ゲームまで手がける。Claude Code や Codex などの AI を使いこなし、思いついたものを最速で形にする。',
-  others: '思いついたら、もう作り始めている人。ハッカソンではゲームのアセット生成を自動化するアプリで企業賞を獲り、LT では自分の LoRA を学習させてみせる。VRChat の雪ミクのワールドから会社のホームページまで、頼まれたものは実装して返してくる。最近は「札幌でゲームを作る人を増やしたい」と、AI ゲームジャムを自分で立ち上げ、25人で1日に8本のゲームを生み出した。',
+  others: '思いついたら、もう作り始めている人。ハッカソンではゲームのアセット生成を自動化するアプリで企業賞を獲り、LT では自分の LoRA を学習させてみせる。VRChat の雪ミクのワールドから会社のホームページまで、頼まれたものは実装して返してくる。最近は「札幌でゲームを作る人を増やしたい」と、AI ゲームジャムを自分で立ち上げ、25人で1日に9本のゲームを生み出した。',
   now: 'ゲーム会社の立ち上げを準備中',
   award: '札幌すごいAIハッカソン 2026夏　HP賞',
   brand: 'M Lab',
@@ -29,7 +29,7 @@ export const PROFILE: Profile = {
 export const HERO_PHOTOS: HeroPhoto[] = [
   { src: '/assets/friends.webp', caption: '仲間たちと', alt: '仲間たちとの写真（一部の顔はモザイク処理済み）' },
   { src: '/assets/riichi-photo.webp', caption: '開発中：放課後リーチ！', alt: '開発中のゲーム「放課後リーチ！ 〜麻雀部の夏〜」のキービジュアル', href: '/games/houkago-riichi/', color: true },
-  { src: '/assets/aigamejam-group.webp', caption: 'AI Gamejam Sapporo 主催（25人・8本）', alt: 'AI Gamejam Sapporo@北大 の参加者の集合写真。みんなで手でAIの「A」を作っている', href: '/news/n3/' },
+  { src: '/assets/aigamejam-group.webp', caption: 'AI Gamejam Sapporo 主催（25人・9本）', alt: 'AI Gamejam Sapporo@北大 の参加者の集合写真。みんなで手でAIの「A」を作っている', href: '/news/n3/' },
   { src: '/assets/hp-award.webp', caption: 'HP賞', alt: 'HP賞の受賞パネルの前に立つ kociden', href: '/news/n2/' },
   { src: '/assets/renewbage.webp', caption: 'ReNewBage', alt: 'ReNewBage のロボットが並ぶ画面', href: '/works/', color: true },
   { src: '/assets/lt-opus55.webp', caption: 'LT：Opus 5.5でゲーム制作', alt: 'LT「Opus 5.5でゲーム制作が段違いに変わった話」の表紙', href: '/lt/opus55-gamedev/', color: true },
@@ -72,10 +72,10 @@ export const EVENTS: EventItem[] = [
     page: '/events/aigamejam-2026/',
     report: {
       participants: 25,
-      works: 8,
+      works: 9,
       theme: 'あう',
       subtitle: 'AIを使って、1日でゲームを作るゲームジャム。企画から運営まで主催しました',
-      summary: '学生も社会人も、ゲームを作るのがはじめての人も。朝10時にお題「あう」が出て、夕方5時にはAIといっしょに作ったゲームが8本そろいました。発表と講評のあとは、みんなで遊びあう試遊会。作品はどれもブラウザで遊べます。',
+      summary: '学生も社会人も、ゲームを作るのがはじめての人も。朝10時にお題「あう」が出て、夕方5時にはAIといっしょに作ったゲームが9本できあがりました。発表と講評のあとは、みんなで遊びあう試遊会。作品はどれもブラウザで遊べます。',
       image: '/assets/aigamejam-group.webp',
       imageCaption: 'みんなでAIの「A」',
       photos: [
@@ -237,7 +237,7 @@ export const NEWS: NewsItem[] = [
   {
     id: 'n3',
     date: '2026.11.29',
-    title: 'AI Gamejam Sapporo@北大を主催しました。25人が参加し、1日で8本のゲームが完成',
+    title: 'AI Gamejam Sapporo@北大を主催しました。25人が参加し、1日で9本のゲームが完成',
     tag: '主催',
     url: 'https://kociden.github.io/events/aigamejam-2026/',
     image: '/assets/aigamejam-group.webp',
@@ -249,7 +249,7 @@ export const NEWS: NewsItem[] = [
       <h3>数字で見る</h3>
       <ul>
         <li>参加者 <strong>25人</strong>（学生・社会人・ゲーム制作がはじめての人も）</li>
-        <li>完成したゲーム <strong>8本</strong>（お題「あう」）</li>
+        <li>完成したゲーム <strong>9本</strong>（お題「あう」）</li>
         <li>協賛 5団体・個人、審査員 3名</li>
       </ul>
 
@@ -267,7 +267,7 @@ export const NEWS: NewsItem[] = [
       <p>株式会社インフィニットループ様、株式会社スマイルブーム様、株式会社EQUES様、東大発起業weekend様、中島憲一郎様（個人協賛）。
       司会のhagiさん、審査員のみなさま、協力してくださったみなさま、本当にありがとうございました。</p>
 
-      <p>できた8本のゲームは、<a href="/events/aigamejam-2026/">イベントのページ</a>からどれもブラウザで遊べます。
+      <p>できた9本のゲームは、<a href="/events/aigamejam-2026/">イベントのページ</a>からどれもブラウザで遊べます。
       札幌でゲームを作る人がもっと増えるよう、これからも場をつくっていきます。</p>
     `,
   },
