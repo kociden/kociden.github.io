@@ -50,7 +50,7 @@ export const SKILLS: SkillGroup[] = [
 // ステータス欄で強調するスキル
 export const HOT_SKILLS = ['Claude Code', 'Codex (ChatGPT)'];
 
-// 主催・運営するイベント（先頭が「次のミッション」としてホームに出る）
+// 主催・運営するイベント（先頭がホームの「主催イベント」に出る）
 // 新しいイベントは先頭に足す。イベントのページは public/events/<slug>/index.html に置き、page に '/events/<slug>/' を書く
 // （画像などはそのフォルダの中に。終わったら作品をそのページにのせると、カードのボタンがそちらへ変わる）
 export const EVENTS: EventItem[] = [
@@ -76,7 +76,8 @@ export const EVENTS: EventItem[] = [
       theme: 'あう',
       subtitle: 'AIを使って、1日でゲームを作るゲームジャム。企画から運営まで主催しました',
       summary: '学生も社会人も、ゲームを作るのがはじめての人も。朝10時にお題「あう」が出て、夕方5時にはAIといっしょに作ったゲームが8本そろいました。発表と講評のあとは、みんなで遊びあう試遊会。作品はどれもブラウザで遊べます。',
-      image: '/assets/aigamejam-group-card.webp',
+      image: '/assets/aigamejam-group.webp',
+      imageCaption: 'みんなでAIの「A」',
       photos: [
         { src: '/events/aigamejam-2026/img/photos/dev1.jpg', alt: 'チームでパソコンに向かって制作する参加者' },
         { src: '/events/aigamejam-2026/img/photos/dev3.jpg', alt: '制作中の会場のようす' },
@@ -84,6 +85,16 @@ export const EVENTS: EventItem[] = [
         { src: '/events/aigamejam-2026/img/photos/play4.jpg', alt: '審査員がゲームを遊ぶようす' },
       ],
       news: '/news/n3/',
+      games: [
+        { title: 'Oh!相撲', image: '/assets/aigamejam-works/oh-sumo.jpg' },
+        { title: 'TECHNO・BLADE', image: '/assets/aigamejam-works/techno-blade.jpg' },
+        { title: 'あうんの5ごびょう', image: '/assets/aigamejam-works/aun-5min.jpg' },
+        { title: 'ふこうバスター', image: '/assets/aigamejam-works/fukou-buster.jpg' },
+        { title: '王子と姫の島', image: '/assets/aigamejam-works/prince-princess.jpg' },
+        { title: 'Gold Rush Jackpot', image: '/assets/aigamejam-works/gold-rush.jpg' },
+        { title: 'Weapon meets you', image: '/assets/aigamejam-works/weapon-meets-you.jpg' },
+        { title: '階級上昇ダンジョン', image: '/assets/aigamejam-works/kaikyu-josho.jpg' },
+      ],
     },
   },
 ];
