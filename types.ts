@@ -6,16 +6,12 @@ export interface Profile {
   handle: string;      // 表示名（本名は載せない）
   school: string;
   bio: string;         // 自己紹介文
-  others: string;      // 他己紹介（三人称の紹介文）
-  now: string;         // いま取り組んでいること
   award: string;       // 主な受賞
   brand: string;
   role: string;
   location: string;
   tagline: string;
   intro: string;
-  goal: string;
-  dream: string;
   github: string;
   email: string;
 }

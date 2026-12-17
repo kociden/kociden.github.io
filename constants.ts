@@ -10,30 +10,24 @@ import type { EventItem, GameItem, NewsItem, Profile, SkillGroup, Talk, WorkItem
 export const PROFILE: Profile = {
   handle: 'kociden',
   school: '北海道大学 工学部 情報学科',
-  bio: '高校からゲーム制作をはじめ、今では 2D・3D ゲームから XR ゲームまで手がける。思いついたものを最速で形にする。',
-  others: '思いついたら、もう作り始めている人。ハッカソンではゲームのアセット生成を自動化するアプリで企業賞を獲り、LT では自分の LoRA を学習させてみせる。VRChat の雪ミクのワールドから会社のホームページまで、頼まれたものは実装して返してくる。最近は「札幌でゲームを作る人を増やしたい」と、AI ゲームジャムを自分で立ち上げ、25人で1日に9本のゲームを生み出した。',
-  now: 'ゲーム会社の立ち上げを準備中',
+  bio: '高校時代にゲーム制作を始め、現在はゲーム会社の設立を準備しています。',
   award: '札幌すごいAIハッカソン 2026夏　HP賞',
   brand: 'M Lab',
   role: 'Game / XR Developer',
   location: 'Sapporo, Hokkaido',
   tagline: 'ワクワクを、実装する。',
   intro: 'Unity・XR を軸に、ゲーム、シミュレータ、VR 空間、開発自動化ツールまでを設計から実装まで一気通貫で作ります。',
-  goal: '有名なゲーム会社を作る',
-  dream: 'サッカーチームを経営する',
   github: 'https://github.com/kociden/',
   email: 'kociden28@gmail.com',
 };
 
 export const SKILLS: SkillGroup[] = [
-  { group: 'Engine', items: ['Unity', 'Godot', 'C#', 'XR Interaction Toolkit', 'PhysX', 'VRChat SDK / Udon#'] },
-  { group: 'Language', items: ['C#', 'C++', 'Python', 'TypeScript', 'JavaScript'] },
-  { group: 'Web / Infra', items: ['React', 'Vite', 'Tailwind CSS', 'Docker', 'Discord.js'] },
-  { group: 'AI / Tools', items: ['Claude Code', 'Codex (ChatGPT)', 'Qwen-Image', 'ComfyUI', 'LoRA', 'Blender', 'Figma'] },
+  { group: 'ゲーム開発', items: ['Unity', 'C#', 'PhysX'] },
+  { group: 'XR・VR', items: ['XR Interaction Toolkit', 'VRChat SDK', 'UdonSharp'] },
+  { group: '3D CAD', items: ['Autodesk Fusion'] },
+  { group: 'Web開発', items: ['TypeScript', 'React', 'Next.js'] },
+  { group: '自動化・映像', items: ['Python', 'Playwright', 'FFmpeg'] },
 ];
-
-// ステータス欄で強調するスキル
-export const HOT_SKILLS = ['Claude Code', 'Codex (ChatGPT)'];
 
 // 主催・運営するイベント（先頭がホームの「主催イベント」に出る）
 // 新しいイベントは先頭に足す。イベントのページは public/events/<slug>/index.html に置き、page に '/events/<slug>/' を書く
@@ -109,7 +103,7 @@ export const GAMES: GameItem[] = [
       { t: '恋愛アドベンチャー', d: '4月から8月末まで、カレンダーと町の地図で毎日の過ごし方を選ぶ。ヒロインごとのルートとエンディング。' },
       { t: '大会の物語', d: '先鋒から大将までの団体戦。全国大会はくじ引きからトーナメント表、表彰式まで。' },
     ],
-    tags: ['Unity', 'C#', 'Claude Code', 'gpt-image'],
+    tags: ['Unity', 'C#'],
     hero: '/assets/riichi-hero.webp',
     card: '/assets/riichi-card.webp',
     ogp: '/assets/riichi-ogp.webp',
@@ -182,7 +176,7 @@ export const WORKS: WorkItem[] = [
     year: '2027',
     image: '/assets/riichi-card.webp',
     desc: '開発中の麻雀 × 学園恋愛ADV。廃部寸前の麻雀部で全国をめざす。本格リーチ麻雀のエンジンから物語まで個人で制作中。2027年春 発売予定。',
-    tech: ['Unity', 'C#', 'Claude Code', 'gpt-image'],
+    tech: ['Unity', 'C#'],
     page: '/games/houkago-riichi/',
     badge: '開発中',
   },
@@ -243,7 +237,7 @@ export const WORKS: WorkItem[] = [
     category: 'XR Game',
     year: '2025',
     desc: 'プレイヤーの動作と連動する物理演算とパーティクルにこだわった没入型 XR アクション。',
-    tech: ['Unity', 'XR Toolkit', 'Blender'],
+    tech: ['Unity', 'XR Interaction Toolkit'],
   },
   {
     id: 'discord-bot',

@@ -63,7 +63,6 @@ export default function Home() {
         <div>
           <h2 className="group-title">プロフィール・スキル</h2>
           <p>{PROFILE.bio}</p>
-          <p>{PROFILE.now}。目標は{PROFILE.goal}こと。夢は{PROFILE.dream}ことです。</p>
           <dl id="skills">
             {SKILLS.map(s => <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join('、')}</dd></div>)}
           </dl>
