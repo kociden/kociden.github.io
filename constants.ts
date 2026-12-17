@@ -22,7 +22,7 @@ export const PROFILE: Profile = {
 };
 
 export const SKILLS: SkillGroup[] = [
-  { group: 'ゲーム開発', items: ['Unity', 'C#', 'PhysX'] },
+  { group: 'ゲーム開発', items: ['Unity', 'Godot', 'C#', 'PhysX'] },
   { group: 'XR・VR', items: ['XR Interaction Toolkit', 'VRChat SDK', 'UdonSharp'] },
   { group: '3D CAD', items: ['Autodesk Fusion'] },
   { group: 'Web開発', items: ['TypeScript', 'React', 'Next.js'] },
