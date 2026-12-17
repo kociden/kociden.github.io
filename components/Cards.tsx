@@ -60,6 +60,7 @@ export function EpCard({ t }: { t: Talk }) {
         <div className="tx">
           <h2 className="ep-title">{t.title}</h2>
           <p className="ep-sub">{t.subtitle}</p>
+          <p className="abstract">{t.summary}</p>
           <p className="ep-meta"><time>{t.date}</time>{t.event ? `　${t.event}で登壇` : ''}　{t.minutes}分</p>
           <Chips list={t.tags} label="タグ" />
         </div>
@@ -86,6 +87,7 @@ export function LogItem({ n, h: Tag = 'h2' }: { n: NewsItem; h?: H }) {
         <time>{n.date}</time>
         {label ? <span className={`tag ${cls}`}>{label}</span> : <span />}
         <Tag className="log-title">{n.title}</Tag>
+          {n.image && <img src={n.image} alt="" width="320" height="180" loading="lazy" />}
       </Link>
     </li>
   );

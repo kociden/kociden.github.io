@@ -6,11 +6,11 @@ import { Missing } from './Lists';
 export default function GameDetail({ slug }: { slug: string }) {
   const g = findGame(slug);
   if (!g) {
-    return <Missing back="/works/" backLabel="ワークスに戻る" title="このゲームのページは見つかりません" text="アドレスが間違っているようです。" cta="制作物を見る" />;
+    return <Missing back="/works/" backLabel="作品一覧に戻る" title="このゲームのページは見つかりません" text="アドレスが間違っているようです。" cta="制作物を見る" />;
   }
   return (
     <article className="wrap page gm">
-      <Link className="back" href="/works/">ワークスに戻る</Link>
+      <Link className="back" href="/works/">作品一覧に戻る</Link>
 
       <div className="sticker gm-hero">
         <img src={g.hero} alt={`${g.title} ${g.subtitle} のキービジュアル`} width="1920" height="620" />
@@ -65,7 +65,7 @@ export default function GameDetail({ slug }: { slug: string }) {
             {g.links.map((l) => (
               <li key={l.href}>
                 <a className="sticker follow-link" href={l.href} target="_blank" rel="noopener">
-                  <small>{l.label}</small>
+                  <small>{l.kind === 'x' && <img src="/assets/x.svg" alt="" width="15" height="15" />}{l.label}</small>
                   <b>{l.text}</b>
                   <span className="vh">（新しいタブで開きます）</span>
                 </a>

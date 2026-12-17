@@ -1,7 +1,7 @@
 // ルート定義とページごとのメタ情報。
 // アプリ（History API ルーター・document.title）と、ビルド時の静的 HTML 生成
 // （scripts/prerender.ts）の両方がこのファイルを使う。DOM / React に依存させないこと。
-import { EVENTS, GAMES, NEWS, PROFILE, TALKS, WORKS } from '../constants';
+import { EVENTS, GAMES, WORK_COUNT, NEWS, PROFILE, TALKS, WORKS } from '../constants';
 
 export const SITE_URL = 'https://kociden.github.io';
 
@@ -88,7 +88,7 @@ export function routeMeta(r: Route): PageMeta {
     case 'home':
       return { ...base, title: `${PROFILE.handle} | ${PROFILE.brand}`, description: `${PROFILE.handle}（${PROFILE.brand}）のポートフォリオ。北海道大学 工学部の学生。${PROFILE.intro}` };
     case 'works':
-      return { ...base, title: sub('Works'), description: `${PROFILE.handle} がこれまでに手がけた制作物 ${WORKS.length} 件。ゲーム、シミュレータ、VR 空間、自動化ツール。`, image: WORKS[0]?.image ?? DEFAULT_IMAGE };
+      return { ...base, title: sub('Works'), description: `${PROFILE.handle} がこれまでに手がけた制作物 ${WORK_COUNT} 件。ゲーム、シミュレータ、VR 空間、自動化ツール。`, image: WORKS[0]?.image ?? DEFAULT_IMAGE };
     case 'lt': {
       const latest = realTalks[0];
       return { ...base, title: sub('LT'), description: `${PROFILE.handle} が登壇した LT のスライド ${realTalks.length} 本。すべてこのサイトで読めます。`, image: latest?.cover || DEFAULT_IMAGE };

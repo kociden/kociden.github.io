@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { findTalk } from '../../lib/routes';
+import { findTalk, realTalks } from '../../lib/routes';
 import { pad, reduced } from '../../lib/util';
 import type { Talk } from '../../types';
 import { Chips } from '../Deco';
@@ -115,6 +115,12 @@ export default function LtDetail({ slug }: { slug: string }) {
         <section className="sticker gm-story" aria-labelledby="h-sum"><h2 id="h-sum">概要</h2><p>{t.summary}</p></section>
       </div>
       <Viewer t={t} />
+      <aside className="related">
+        <h2>ほかの登壇資料</h2>
+        {realTalks.filter(item => item.slug !== slug).map(item => (
+          <Link key={item.slug} href={`/lt/${item.slug}/`}>{item.title}</Link>
+        ))}
+      </aside>
     </article>
   );
 }

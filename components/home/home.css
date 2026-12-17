@@ -1,0 +1,57 @@
+.spotlight, .recent {
+  display: grid;
+  grid-template-columns: 40% 54%;
+  justify-content: space-between;
+  align-items: center;
+}
+.spotlight { padding: clamp(38px, 5vw, 82px) 0; }
+.intro h1 {
+  font: 900 min(8vw, 120px)/1.15 Arial, sans-serif;
+  letter-spacing: -.075em;
+  margin: 0 0 .25em -.045em;
+}
+.intro h1::after {
+  content: '';
+  display: inline-block;
+  width: .13em;
+  height: .13em;
+  margin-left: .05em;
+  background: var(--accent);
+}
+.intro p { max-width: 24em; font-size: clamp(15px, 1.2vw, 18px); margin: 0; font-weight: 500; }
+.intro p:first-child { font: bold clamp(16px,1.45vw,22px) Arial; color: var(--accent); }
+.more { display: inline-flex; gap: 18px; margin-top: 26px; background: var(--accent); color: white; padding: 10px 24px; border-radius: 10px; text-decoration: none; }
+.more:hover { background: #4e32ac; }
+.showcase { position: relative; min-width: 0; }
+.showcase a { display: block; text-decoration: none; }
+.showcase a:hover { text-decoration: underline; }
+.showcase img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 18px; }
+.showcase a span { display: flex; align-items: center; margin: 12px 98px 0 0; min-height: 48px; font-size: 14px; }
+.pager { position: absolute; bottom: 0; right: 0; display: flex; gap: 6px; }
+.pager button { border: var(--line); background: white; width: 42px; height: 42px; border-radius: 50%; font: 22px Arial; cursor: pointer; }
+.pager button:hover { color: white; background: var(--accent); }
+.recent { border-block: var(--line); padding: 24px 0; }
+.recent p { display: flex; gap: 18px; font-size: 15px; font-weight: 500; }
+.recent time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.recent a, #profile a { color: var(--accent); font-weight: 700; }
+#profile p { max-width: 45em; font-weight: 500; }
+#skills { padding: 20px 0; }
+#skills div { display: flex; flex-wrap: wrap; padding: 14px 0; border-top: var(--line); }
+#skills dt { width: 12em; }
+#skills dd { margin: 0; font-weight: 500; }
+@media (max-width: 850px) {
+  .spotlight, .recent { grid-template-columns: 100%; }
+  .spotlight { gap: 34px; }
+  .intro h1 { font-size: min(20vw,100px); }
+  .intro p { max-width: 33em; }
+  .recent h2 { margin: 0; }
+  .recent p { flex-wrap: wrap; gap: 2px 16px; }
+  .showcase a span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro { animation: arrive .45s ease-out; }
+  .showcase img { animation: arrive .42s ease-out; }
+  .more span { transition: transform .2s; }
+  .more:hover span { transform: translateX(5px); }
+  @keyframes arrive { from { opacity: .15; transform: translateY(12px); } }
+}

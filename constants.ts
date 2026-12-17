@@ -1,4 +1,4 @@
-import type { EventItem, GameItem, HeroPhoto, NewsItem, Profile, SkillGroup, Talk, WorkItem } from './types';
+import type { EventItem, GameItem, NewsItem, Profile, SkillGroup, Talk, WorkItem } from './types';
 
 // ==========================================
 // サイトのコンテンツ
@@ -10,7 +10,7 @@ import type { EventItem, GameItem, HeroPhoto, NewsItem, Profile, SkillGroup, Tal
 export const PROFILE: Profile = {
   handle: 'kociden',
   school: '北海道大学 工学部 情報学科',
-  bio: '高校からゲーム制作をはじめ、今では 2D・3D ゲームから XR ゲームまで手がける。Claude Code や Codex などの AI を使いこなし、思いついたものを最速で形にする。',
+  bio: '高校からゲーム制作をはじめ、今では 2D・3D ゲームから XR ゲームまで手がける。思いついたものを最速で形にする。',
   others: '思いついたら、もう作り始めている人。ハッカソンではゲームのアセット生成を自動化するアプリで企業賞を獲り、LT では自分の LoRA を学習させてみせる。VRChat の雪ミクのワールドから会社のホームページまで、頼まれたものは実装して返してくる。最近は「札幌でゲームを作る人を増やしたい」と、AI ゲームジャムを自分で立ち上げ、25人で1日に9本のゲームを生み出した。',
   now: 'ゲーム会社の立ち上げを準備中',
   award: '札幌すごいAIハッカソン 2026夏　HP賞',
@@ -24,21 +24,6 @@ export const PROFILE: Profile = {
   github: 'https://github.com/kociden/',
   email: 'kociden28@gmail.com',
 };
-
-// ホーム右側の写真枠で順番に流す写真（サイト内に出てくる写真から）
-export const HERO_PHOTOS: HeroPhoto[] = [
-  { src: '/assets/friends.webp', caption: '仲間たちと', alt: '仲間たちとの写真（一部の顔はモザイク処理済み）' },
-  { src: '/assets/riichi-photo.webp', caption: '開発中：放課後リーチ！', alt: '開発中のゲーム「放課後リーチ！ 〜麻雀部の夏〜」のキービジュアル', href: '/games/houkago-riichi/', color: true },
-  { src: '/assets/aigamejam-group.webp', caption: 'AI Gamejam Sapporo 主催（25人・9本）', alt: 'AI Gamejam Sapporo@北大 の参加者の集合写真。みんなで手でAIの「A」を作っている', href: '/news/n3/' },
-  { src: '/assets/hp-award.webp', caption: 'HP賞', alt: 'HP賞の受賞パネルの前に立つ kociden', href: '/news/n2/' },
-  { src: '/assets/renewbage.webp', caption: 'ReNewBage', alt: 'ReNewBage のロボットが並ぶ画面', href: '/works/', color: true },
-  { src: '/assets/lt-opus55.webp', caption: 'LT：Opus 5.5でゲーム制作', alt: 'LT「Opus 5.5でゲーム制作が段違いに変わった話」の表紙', href: '/lt/opus55-gamedev/', color: true },
-  { src: '/assets/lt-chars.webp', caption: 'AIで作ったキャラ42人', alt: 'AIで作ったゲームキャラクターの立ち絵の一覧', href: '/lt/opus55-gamedev/', color: true },
-  { src: '/assets/satsueki-world.webp', caption: 'さつえき.world', alt: 'VRChat ワールド「さつえき.world」雪ミク ver', href: '/works/' },
-  { src: '/assets/besties-site.webp', caption: 'bestIEs コーポレートサイト', alt: '株式会社bestIEs のホームページ', href: '/works/' },
-  { src: '/assets/vketsummer.webp', caption: 'Vket Corporate Booth', alt: 'VketSummer2025 の企業出展ブース', href: '/works/' },
-  { src: '/assets/bhsim.webp', caption: 'Heavy Machinery Simulator', alt: '重機トレーニングシミュレータの画面', href: '/works/' },
-];
 
 export const SKILLS: SkillGroup[] = [
   { group: 'Engine', items: ['Unity', 'Godot', 'C#', 'XR Interaction Toolkit', 'PhysX', 'VRChat SDK / Udon#'] },
@@ -139,6 +124,56 @@ export const GAMES: GameItem[] = [
   },
 ];
 
+export const GITHUB_PROJECTS = [
+  {
+    repo: 'sakurai-skill',
+    title: 'sakurai-skill',
+    description: '「桜井政博のゲーム作るには」全257本の本編字幕から、ゲーム制作の原則をまとめた非公式のAIエージェント用スキル。',
+    language: 'Agent Skill',
+  },
+  {
+    repo: 'koe',
+    title: 'Koe',
+    description: '右Altキーを押しながら話すと、日本語をその場で入力。音声認識はWindowsのPC内で完結します。',
+    language: 'Python', license: 'MIT',
+  },
+  {
+    repo: 'chatgpt-switcher',
+    title: 'ChatGPT Switcher',
+    description: 'Windows版ChatGPTで複数のアカウントを切り替えたり、別々のウィンドウで同時に使える非公式ツールです。',
+    language: 'PowerShell', license: 'MIT',
+  },
+  {
+    repo: 'magi-judge',
+    title: 'MAGI Judge',
+    description: 'ゲームジャムの審査ツール。作品のコードや発表資料をもとに、ChatGPT・Claude・Grokがそれぞれ審査します。',
+    language: 'Python', license: 'MIT',
+  },
+] as const;
+
+export const UNITYROOM = 'https://unityroom.com/users/rg91hql74ev0j8mcyzsn';
+export const GAME_SITE = 'https://kociden.dev/';
+
+// kociden.dev のゲーム一覧と同じサムネイル。先頭4本はホームにも掲載。
+export const PLAYABLE: { title: string; image: string; url: string; description?: string }[] = [
+  { title: 'ReNewBage', image: 'renewbage.gif', url: 'https://unityroom.com/games/renewbage', description: 'Unity・C# ／ SapporoGameCamp2026 のチーム制作。ゴミを拾って、まぜて、売りまくるリサイクル工場アクション。フルスタック開発を担当。' },
+  { title: 'トゲトゲ ぬきぬき', image: 'cactus-togenuki.gif', url: 'https://unityroom.com/games/cactus-togenuki' },
+  { title: '【協力・対戦】それゆけ！たまいれ', image: 'tamairedayo.gif', url: 'https://unityroom.com/games/tamairedayo' },
+  { title: 'ドットでテニス', image: 'dottennis.gif', url: 'https://unityroom.com/games/dottennis' },
+  { title: 'DVDのアレ', image: 'dvd.gif', url: GAME_SITE + 'dvd/' },
+  { title: 'M1でいそうなコンビ', image: 'isouna-konbi.png', url: GAME_SITE + 'isouna-konbi/' },
+  { title: 'ハジキ', image: 'hajiki.gif', url: 'https://unityroom.com/games/hajiki' },
+  { title: '株式会社ドパガキゲームス', image: 'dopagames.gif', url: 'https://unityroom.com/games/dopagames' },
+  { title: 'Doper-Duper', image: 'doper-duper.png', url: 'https://unityroom.com/games/doper-duper' },
+  { title: '勉強しろ！（栄冠システム）', image: 'studyshiro.jpg', url: 'https://unityroom.com/games/studyshiro' },
+  { title: 'YOU HAVE A PEN', image: 'you_have_a_pen.gif', url: 'https://unityroom.com/games/you_have_a_pen' },
+  { title: '部分ツイートゲームのとげの部分', image: 'parttweet.png', url: 'https://unityroom.com/games/parttweet' },
+  { title: '迷探偵コンナン', image: 'meitantei_konnan.png', url: 'https://unityroom.com/games/meitantei_konnan' },
+  { title: '返信グ', image: 'henshing.png', url: 'https://unityroom.com/games/henshing' },
+  { title: '船座礁RTA', image: 'boatrta.png', url: 'https://unityroom.com/games/boatrta' },
+  { title: 'マリオブラジャーズ', image: 'supermariobras.gif', url: 'https://unityroom.com/games/supermariobras' },
+];
+
 export const WORKS: WorkItem[] = [
   {
     id: 'houkago-riichi',
@@ -150,16 +185,6 @@ export const WORKS: WorkItem[] = [
     tech: ['Unity', 'C#', 'Claude Code', 'gpt-image'],
     page: '/games/houkago-riichi/',
     badge: '開発中',
-  },
-  {
-    id: 'renewbage',
-    title: 'ReNewBage',
-    category: 'Game',
-    year: '2026',
-    image: '/assets/renewbage.webp',
-    desc: 'SapporoGameCamp2026 のチーム制作。ゴミを拾って、まぜて、売りまくるリサイクル工場アクション。フルスタック開発を担当。',
-    tech: ['Unity', 'C#'],
-    url: 'https://unityroom.com/games/renewbage',
   },
   {
     id: 'game-automation',
@@ -233,7 +258,22 @@ export const WORKS: WorkItem[] = [
 // ニュース（/news/<id>/ に詳細ページができる）
 // content は詳細本文（HTML 可）。新しいものを上に追加。
 // ==========================================
+export const WORK_COUNT = WORKS.length + GITHUB_PROJECTS.length + PLAYABLE.length;
+
+export const VKAWAZ_URL = 'https://v-kawaz.github.io/';
+
 export const NEWS: NewsItem[] = [
+  {
+    id: 'n4',
+    date: '2026.12.01',
+    title: '札幌ゲーム製作者コミュニティ「v-kawaz」を設立しました',
+    tag: 'Info',
+    content: `
+      <p>2026年12月1日、札幌でゲームを作る人が集まれる場所として、v-kawazを設立しました。</p>
+      <p>毎月、ゲームジャムや試遊会を開いています。遊んでみたい方も歓迎です。</p>
+      <p><a href="${VKAWAZ_URL}">v-kawaz 公式サイトでイベントを見る ↗</a></p>
+    `,
+  },
   {
     id: 'n3',
     date: '2026.11.29',

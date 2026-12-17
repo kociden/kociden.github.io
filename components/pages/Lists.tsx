@@ -1,4 +1,6 @@
-import { EVENTS, NEWS, TALKS, WORKS } from '../../constants';
+import { GameGallery } from '../GameGallery';
+import { Repositories } from '../Repositories';
+import { EVENTS, WORK_COUNT, NEWS, VKAWAZ_URL, TALKS, WORKS } from '../../constants';
 import { realTalks } from '../../lib/routes';
 import { EpCard, EventCard, LogItem, WorkCard } from '../Cards';
 import { Emoji, PageHead } from '../Deco';
@@ -7,7 +9,13 @@ import { Link } from '../SiteContext';
 export function Events() {
   return (
     <div className="wrap page">
-      <PageHead title="主催イベント" sub="企画・主催しているイベントです。" count={<><b>{EVENTS.length}</b>件</>} />
+      <PageHead title="イベント" sub="開催レポート" count={<><b>{EVENTS.length}</b>件</>} />
+      <section className="community">
+        <h2>札幌ゲーム製作者コミュニティ　v-kawaz</h2>
+        <p>2026年12月1日に設立。札幌で毎月ゲームジャムや試遊会を開いています。ゲームを遊ぶだけの参加も歓迎です。</p>
+        <a href={VKAWAZ_URL}>v-kawazで次のイベントを見る ↗</a>
+      </section>
+      <h2 className="group-title">これまでの開催</h2>
       <div className="stack">
         {EVENTS.map((e) => <EventCard key={e.title} ev={e} h="h2" detail />)}
       </div>
@@ -18,8 +26,11 @@ export function Events() {
 export function Works() {
   return (
     <div className="wrap page">
-      <PageHead title="ワークス" sub="これまでに手がけた制作物です。" count={<><b>{WORKS.length}</b>件</>} />
-      <ul className="works">{WORKS.map((w) => <WorkCard key={w.id} w={w} h="h2" tech />)}</ul>
+      <PageHead title="作品" sub="ゲーム・XR・ソフトウェア" count={<><b>{WORK_COUNT}</b>件</>} />
+      <GameGallery />
+      <Repositories />
+      <h2 className="group-title">ゲーム・XR・その他の制作</h2>
+      <ul className="works">{WORKS.map((w) => <WorkCard key={w.id} w={w} h="h3" tech />)}</ul>
     </div>
   );
 }
@@ -29,7 +40,7 @@ export function LtList() {
   return (
     <div className="wrap page">
       <PageHead
-        title="LT アーカイブ" sub="登壇した LT のスライドです。"
+        title="登壇資料" sub="登壇した LT のスライドです。"
         count={<><b>{realTalks.length}</b>本{pending ? `（準備中 ${pending}）` : ''}</>}
       />
       <ul className="ep-grid">{TALKS.map((t) => <EpCard key={t.slug} t={t} />)}</ul>
@@ -41,7 +52,7 @@ export function News() {
   const list = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <div className="wrap page">
-      <PageHead title="ログ" sub="受賞やお知らせなど、これまでの記録です。" count={<><b>{list.length}</b>件</>} />
+      <PageHead title="活動記録" sub="受賞やお知らせなど、これまでの記録です。" count={<><b>{list.length}</b>件</>} />
       <ol className="log">{list.map((n) => <LogItem key={n.id} n={n} />)}</ol>
     </div>
   );

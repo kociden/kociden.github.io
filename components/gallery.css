@@ -1,0 +1,33 @@
+.gallery-head, .gallery-head div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.gallery-head { justify-content: space-between; margin: 48px 0 22px; }
+.gallery-head h2 { font-size: clamp(21px, 2vw, 30px); margin: 0; }
+.gallery-head a, .gallery-all { color: var(--accent); font-size: 15px; }
+.gallery-all { display: inline-block; margin-top: 24px; }
+.gallery ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 2vw;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gallery li a { display: block; text-decoration: none; }
+.game-cover { display: block; position: relative; border-radius: 14px; overflow: hidden; background: white; }
+.game-cover img, .game-cover canvas { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.game-cover canvas { position: absolute; inset: 0; background: white; }
+.gallery strong { display: block; text-wrap: balance; margin: 12px 0 2px; font-size: clamp(15px, 1.35vw, 20px); line-height: 1.5; }
+.gallery small, .gallery details { color: var(--muted); font-size: 13px; font-weight: 500; }
+.gallery summary { cursor: pointer; text-decoration: underline; }
+.gallery li a:hover strong { color: var(--accent); text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery a:focus-visible canvas { visibility: hidden; }
+  @media (hover: hover) {
+    .gallery a:hover canvas { visibility: hidden; }
+    .game-cover { transition: transform .2s; }
+    .gallery a:hover .game-cover { transform: translateY(-4px); }
+  }
+}
+@media (max-width: 760px) {
+  .gallery ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 4vw; }
+  .gallery small { font-size: 12px; }
+}

@@ -20,15 +20,6 @@ export interface Profile {
   email: string;
 }
 
-// ホーム右側の写真枠で順番に流す写真
-export interface HeroPhoto {
-  src: string;
-  caption: string;
-  alt: string;
-  href?: string;       // キャプションのリンク先（サイト内）
-  color?: boolean;     // 赤のモノトーンにせず、色を残す（明るい画面やイラスト向け）
-}
-
 export interface SkillGroup {
   group: string;
   items: string[];
