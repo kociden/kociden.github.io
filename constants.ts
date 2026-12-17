@@ -219,13 +219,13 @@ export const WORKS: WorkItem[] = [
   },
   {
     id: 'besties-site',
-    highlight: '日本語・英語・中国語に対応した企業サイト。Next.jsで全ページを実装しました。',
-    title: '株式会社bestIEs コーポレートサイト',
-    category: 'Web',
+    highlight: '3言語対応の企業サイトを実装し、Instagramリール向けの縦型広告動画も制作しました。',
+    title: '株式会社bestIEs｜企業サイト・広告動画',
+    category: 'Web / Video',
     year: '2026',
     image: '/assets/besties-site.webp',
-    desc: '農業DX・ITコンサルと台湾茶を手がける株式会社bestIEs のホームページ。日本語・英語・中国語の3言語対応。実装をすべて担当。',
-    tech: ['Next.js', 'Tailwind CSS'],
+    desc: '日本語・英語・中国語に対応した企業サイトの全ページを実装。AB Circleの製品を紹介するInstagramリール向けの縦型広告動画も制作しました。動画の動きはHTMLとCSSで作り、Playwrightで1コマずつ撮影してFFmpegで動画に仕上げました。',
+    tech: ['Next.js', 'Tailwind CSS', 'Playwright', 'FFmpeg'],
     url: 'https://best-ies.com/ja/',
   },
   {
@@ -272,7 +272,7 @@ export const NEWS: NewsItem[] = [
     content: `
       <p>2026年12月1日、札幌でゲームを作る人が集まれる場所として、v-kawazを設立しました。</p>
       <p>毎月、ゲームジャムや試遊会を開いています。遊んでみたい方も歓迎です。</p>
-      <p><a href="${VKAWAZ_URL}">v-kawaz 公式サイトでイベントを見る ↗</a></p>
+      <p><a href="${VKAWAZ_URL}" target="_blank" rel="noopener noreferrer">v-kawaz 公式サイトでイベントを見る ↗</a></p>
     `,
   },
   {

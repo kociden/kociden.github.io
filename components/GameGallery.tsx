@@ -29,14 +29,14 @@ export function GameGallery({ preview = false }: { preview?: boolean }) {
       <div className="gallery-head">
         <h2 id="play" tabIndex={-1}>ブラウザで遊べるゲーム</h2>
         <div>
-          <a href={UNITYROOM}>unityroom ↗</a>
-          <a href={GAME_SITE}>kociden.dev ↗</a>
+          <a href={UNITYROOM} target="_blank" rel="noopener noreferrer">unityroom ↗</a>
+          <a href={GAME_SITE} target="_blank" rel="noopener noreferrer">kociden.dev ↗</a>
         </div>
       </div>
       <ul>
         {games.map(game => (
           <li key={game.url}>
-            <a href={game.url}>
+            <a href={game.url} target="_blank" rel="noopener noreferrer">
               <Thumbnail image={game.image} />
               <strong>{game.title}</strong>
               <small>{game.url.startsWith(GAME_SITE) ? 'kociden.dev' : 'unityroom'} で遊ぶ ↗</small>

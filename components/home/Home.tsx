@@ -48,7 +48,7 @@ export default function Home() {
       <section className="recent">
         <div>
           <h2>最近の活動</h2>
-          <p><time dateTime="2026-12-01">2026.12.01</time><span>札幌ゲーム製作者コミュニティ「<a href={VKAWAZ_URL}>v-kawaz ↗</a>」を設立しました。</span></p>
+          <p><time dateTime="2026-12-01">2026.12.01</time><span>札幌ゲーム製作者コミュニティ「<a href={VKAWAZ_URL} target="_blank" rel="noopener noreferrer">v-kawaz ↗</a>」を設立しました。</span></p>
           <p><time dateTime="2026-11-29">2026.11.29</time><Link href="/news/n3/">AI Gamejam Sapporo @ 北大を主催しました。</Link></p>
         </div>
         <Link className="jam-scenes" href="/news/n3/">

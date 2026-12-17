@@ -14,7 +14,7 @@ export function Events() {
       <section className="community">
         <h2>札幌ゲーム製作者コミュニティ　v-kawaz</h2>
         <p>2026年12月1日に設立。札幌で毎月ゲームジャムや試遊会を開いています。ゲームを遊ぶだけの参加も歓迎です。</p>
-        <a href={VKAWAZ_URL}>v-kawazで次のイベントを見る ↗</a>
+        <a href={VKAWAZ_URL} target="_blank" rel="noopener noreferrer">v-kawazで次のイベントを見る ↗</a>
       </section>
       <h2 className="group-title">これまでの開催</h2>
       <div className="stack">

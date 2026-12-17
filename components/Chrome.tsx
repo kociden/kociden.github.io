@@ -32,8 +32,8 @@ export function Header({ active }: { active: TabId | null }) {
           </ul>
         </nav>
         <div className="social">
-          <a href={PROFILE.github} aria-label="GitHub kociden"><img src="/assets/github.svg" width="21" height="21" alt="" /><span>GitHub</span></a>
-          <a href="https://x.com/k0ciden" aria-label="X @k0ciden"><img src="/assets/x.svg" width="18" height="18" alt="" /><span>@k0ciden</span></a>
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub kociden"><img src="/assets/github.svg" width="21" height="21" alt="" /><span>GitHub</span></a>
+          <a href="https://x.com/k0ciden" target="_blank" rel="noopener noreferrer" aria-label="X @k0ciden"><img src="/assets/x.svg" width="18" height="18" alt="" /><span>@k0ciden</span></a>
         </div>
         <a className="mail-link" href={`mailto:${PROFILE.email}`}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

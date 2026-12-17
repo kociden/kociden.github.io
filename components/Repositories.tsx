@@ -7,7 +7,7 @@ export function Repositories() {
       <ul className="repositories">
         {GITHUB_PROJECTS.map(project => (
           <li key={project.repo}>
-            <a href={PROFILE.github + project.repo}>
+            <a href={PROFILE.github + project.repo} target="_blank" rel="noopener noreferrer">
               <h3 translate="no">{project.title} <span aria-hidden="true">↗</span></h3>
               <p>{project.description}</p>
               <small>{project.language}{'license' in project && ` · ${project.license}`}</small>
