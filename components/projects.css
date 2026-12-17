@@ -1,0 +1,32 @@
+.work-index, .projects-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 32px; }
+.work-index { padding-block: 18px; border-block: var(--line); }
+.work-index a, .projects-head a { color: var(--accent); font-size: 15px; }
+.work-index span { font-size: 13px; margin-left: 4px; }
+.projects-head { justify-content: space-between; margin: 40px 0 22px; }
+.home .projects-head { border-top: var(--line); margin-top: 0; padding-top: 32px; }
+.projects-head h2 { margin: 0; font-size: clamp(21px, 2vw, 30px); }
+.page h2[id] { scroll-margin-top: 26px; }
+.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 2vw; margin: 0; padding: 0; list-style: none; }
+.project { position: relative; min-width: 0; }
+.project > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; margin-bottom: 14px; }
+.project-meta { font-size: 13px; color: var(--accent); }
+.project h3 { margin: 2px 0 8px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; text-wrap: balance; scroll-margin-top: min(40vh, 30vw); }
+.project h3 a { text-decoration: none; }
+.project h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.project h3 a:hover, .project h3 a:focus-visible { text-decoration: underline; color: var(--accent); }
+.project p { margin: 0; font-size: 15px; font-weight: 500; }
+.project .chips li { font-size: 12px; }
+.project:has(:target) .project-meta { text-decoration: underline 4px var(--lilac); text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 4vw; }
+  .home .projects-grid { grid-template-columns: 1fr; }
+  .home .project { display: grid; grid-template-columns: 38% 1fr; column-gap: 4vw; align-content: start; }
+  .home .project > img { grid-row: 1 / 4; margin: 0; }
+}
+@media (max-width: 620px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .home .project { display: block; }
+  .home .project > img { margin-bottom: 12px; }
+  .work-index { gap: 12px 18px; }
+  .project h3 { scroll-margin-top: min(42vh, 58vw); }
+}

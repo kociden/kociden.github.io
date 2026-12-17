@@ -1,8 +1,9 @@
+import { Projects } from '../Projects';
 import { GameGallery } from '../GameGallery';
 import { Repositories } from '../Repositories';
-import { EVENTS, WORK_COUNT, NEWS, VKAWAZ_URL, TALKS, WORKS } from '../../constants';
+import { EVENTS, PLAYABLE, GITHUB_PROJECTS, WORK_COUNT, NEWS, VKAWAZ_URL, TALKS, WORKS } from '../../constants';
 import { realTalks } from '../../lib/routes';
-import { EpCard, EventCard, LogItem, WorkCard } from '../Cards';
+import { EpCard, EventCard, LogItem } from '../Cards';
 import { Emoji, PageHead } from '../Deco';
 import { Link } from '../SiteContext';
 
@@ -27,10 +28,14 @@ export function Works() {
   return (
     <div className="wrap page">
       <PageHead title="作品" sub="ゲーム・XR・ソフトウェア" count={<><b>{WORK_COUNT}</b>件</>} />
+      <nav className="work-index" aria-label="作品の分類">
+        <Link href="/works/#projects">制作実績 <span>{WORKS.length}件</span></Link>
+        <Link href="/works/#play">ブラウザゲーム <span>{PLAYABLE.length}本</span></Link>
+        <Link href="/works/#github">GitHub <span>{GITHUB_PROJECTS.length}件</span></Link>
+      </nav>
+      <Projects />
       <GameGallery />
       <Repositories />
-      <h2 className="group-title">ゲーム・XR・その他の制作</h2>
-      <ul className="works">{WORKS.map((w) => <WorkCard key={w.id} w={w} h="h3" tech />)}</ul>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-.spotlight, .recent {
+.spotlight {
   display: grid;
   grid-template-columns: 40% 54%;
   justify-content: space-between;
@@ -30,22 +30,38 @@
 .pager { position: absolute; bottom: 0; right: 0; display: flex; gap: 6px; }
 .pager button { border: var(--line); background: white; width: 42px; height: 42px; border-radius: 50%; font: 22px Arial; cursor: pointer; }
 .pager button:hover { color: white; background: var(--accent); }
-.recent { border-block: var(--line); padding: 24px 0; }
-.recent p { display: flex; gap: 18px; font-size: 15px; font-weight: 500; }
-.recent time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.recent, #profile {
+  display: grid;
+  grid-template-columns: 54% 40%;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(32px, 4vw, 60px);
+}
+.recent { margin-top: 56px; border-block: var(--line); }
+.recent h2, #profile h2 { margin: 0 0 22px; font-size: clamp(21px, 2vw, 30px); }
+.recent p, #profile p { font-size: 15px; font-weight: 500; }
+.recent time { display: block; color: var(--muted); font-size: 13px; }
 .recent a, #profile a { color: var(--accent); font-weight: 700; }
-#profile p { max-width: 45em; font-weight: 500; }
-#skills { padding: 20px 0; }
-#skills div { display: flex; flex-wrap: wrap; padding: 14px 0; border-top: var(--line); }
-#skills dt { width: 12em; }
+.jam-scenes { grid-area: 1 / 1; }
+.jam-scenes, .award-photo { text-decoration: none; }
+.jam-scenes:hover, .award-photo:hover { text-decoration: underline; }
+.home figure { margin: 0; }
+.home figure img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; }
+.home figcaption { margin-top: 10px; font-size: 13px; }
+.jam-scenes figure { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.jam-scenes figcaption { grid-column: 1 / -1; }
+#skills { margin: 24px 0 0; font-size: 14px; }
+#skills div { display: grid; grid-template-columns: 8em 1fr; padding: 12px 0; border-top: var(--line); }
 #skills dd { margin: 0; font-weight: 500; }
 @media (max-width: 850px) {
-  .spotlight, .recent { grid-template-columns: 100%; }
+  .spotlight { grid-template-columns: 100%; }
   .spotlight { gap: 34px; }
   .intro h1 { font-size: min(20vw,100px); }
   .intro p { max-width: 33em; }
-  .recent h2 { margin: 0; }
-  .recent p { flex-wrap: wrap; gap: 2px 16px; }
+  .recent, #profile { grid-template-columns: 100%; gap: 14px; }
+  .jam-scenes { grid-area: auto; }
+  .award-photo { max-width: 480px; }
+  #skills div { grid-template-columns: 7em 1fr; }
   .showcase a span { font-size: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {

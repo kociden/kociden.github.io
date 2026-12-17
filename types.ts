@@ -30,7 +30,8 @@ export interface WorkItem {
   title: string;
   category: string;
   year: string;
-  image: string;
+  image?: string;
+  highlight?: string; // トップに掲載する場合の短い紹介文
   desc: string;
   tech: string[];
   url?: string;        // 公開ページ（タイトルがリンクになる）

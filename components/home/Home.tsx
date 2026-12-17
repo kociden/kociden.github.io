@@ -1,3 +1,4 @@
+import { Projects } from '../Projects';
 import { GameGallery } from '../GameGallery';
 import { Repositories } from '../Repositories';
 import { useState } from 'react';
@@ -36,28 +37,43 @@ export default function Home() {
         <section className="intro">
           <p lang="en">{PROFILE.role}</p>
           <h1 data-focus="" tabIndex={-1} translate="no">{PROFILE.handle}</h1>
-          <p>{PROFILE.school}。札幌でゲームやVR空間を作っています。個人開発のツールもGitHubで公開しています。</p>
+          <p>{PROFILE.school}。札幌を拠点に、UnityでゲームやVR空間、重機の訓練シミュレータを作っています。</p>
           <Link className="more" href="/works/">作品を見る <span aria-hidden="true">→</span></Link>
         </section>
         <Showcase />
       </div>
+      <Projects preview />
+      <GameGallery preview />
+      <Repositories />
       <section className="recent">
-        <h2>最近の活動</h2>
         <div>
+          <h2>最近の活動</h2>
           <p><time dateTime="2026-12-01">2026.12.01</time><span>札幌ゲーム製作者コミュニティ「<a href={VKAWAZ_URL}>v-kawaz ↗</a>」を設立しました。</span></p>
           <p><time dateTime="2026-11-29">2026.11.29</time><Link href="/news/n3/">AI Gamejam Sapporo @ 北大を主催しました。</Link></p>
         </div>
+        <Link className="jam-scenes" href="/news/n3/">
+          <figure>
+            <img src="/events/aigamejam-2026/img/photos/dev3.jpg" alt="向かい合ってゲームを制作する参加者" width="640" height="480" loading="lazy" />
+            <img src="/events/aigamejam-2026/img/photos/play2.jpg" alt="完成したゲームを囲んで試遊する参加者" width="640" height="480" loading="lazy" />
+            <figcaption>AI Gamejam Sapporo @ 北大　制作から試遊会まで →</figcaption>
+          </figure>
+        </Link>
       </section>
-      <GameGallery preview />
-      <Repositories />
       <section id="profile">
-        <h2 className="group-title">プロフィール・スキル</h2>
-        <p>{PROFILE.bio}</p>
-        <p>{PROFILE.now}。目標は{PROFILE.goal}こと。夢は{PROFILE.dream}ことです。</p>
-        <Link href="/news/n2/">受賞　{PROFILE.award}</Link>
-        <dl id="skills">
-          {SKILLS.map(s => <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join('、')}</dd></div>)}
-        </dl>
+        <div>
+          <h2 className="group-title">プロフィール・スキル</h2>
+          <p>{PROFILE.bio}</p>
+          <p>{PROFILE.now}。目標は{PROFILE.goal}こと。夢は{PROFILE.dream}ことです。</p>
+          <dl id="skills">
+            {SKILLS.map(s => <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join('、')}</dd></div>)}
+          </dl>
+        </div>
+        <Link className="award-photo" href="/news/n2/">
+          <figure>
+            <img src="/assets/hp-award.webp" alt="HP賞の受賞パネルの前に立つkociden" width="640" height="480" loading="lazy" />
+            <figcaption>{PROFILE.award} 受賞 →</figcaption>
+          </figure>
+        </Link>
       </section>
     </div>
   );

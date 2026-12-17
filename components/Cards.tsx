@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import type { EventItem, NewsItem, Talk, WorkItem } from '../types';
+import type { EventItem, NewsItem, Talk } from '../types';
 import { countdown, useNow } from '../lib/time';
 import { pad } from '../lib/util';
 import { realTalks } from '../lib/routes';
@@ -14,25 +14,6 @@ const jpDate = (d: string) => {
   const [y, m, dd] = d.split('.').map((x) => Number(x));
   return dd ? `${y}年${m}月${dd}日` : d;
 };
-
-export function WorkCard({ w, h: Tag = 'h3', tech = false }: { w: WorkItem; h?: H; tech?: boolean }) {
-  return (
-    <li className="sticker work">
-      <div className="work-img">
-        <img src={w.image} alt="" loading="lazy" width="800" height="500" />
-        {w.badge ? <span className="st">{w.badge}</span> : null}
-      </div>
-      <div className="tx">
-        <span className="cat-l">{w.category}　{w.year}</span>
-        <Tag className="work-title">
-          {w.page ? <Link href={w.page}>{w.title}</Link> : w.url ? <a href={w.url} target="_blank" rel="noopener">{w.title}<span className="vh">（新しいタブで開きます）</span></a> : w.title}
-        </Tag>
-        <p>{w.desc}</p>
-        {tech ? <Chips list={w.tech} label="使用技術" /> : null}
-      </div>
-    </li>
-  );
-}
 
 /** LT の通し番号（古いものから #01） */
 export const epNo = (t: Talk) => realTalks.length - realTalks.indexOf(t);

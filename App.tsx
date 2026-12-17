@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { parsePath, pathOf, routeMeta, tabOf, type Route } from './lib/routes';
 import { reduced } from './lib/util';
@@ -41,20 +41,32 @@ export default function App() {
     const r = currentRoute();
     keys.viewer = null;
     flushSync(() => setRoute(r));
-    window.scrollTo(0, 0);
-    focusView();
+
     if (!reduced()) viewRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
-  }, [focusView, keys]);
+  }, [keys]);
+
+  // 目次や外部からの直リンクは、遷移先の描画後に該当箇所へ移動する。
+  useLayoutEffect(() => {
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: 'instant' });
+    } else {
+      window.scrollTo({ top: window.history.state?.scrollY ?? 0, behavior: 'instant' });
+      focusView();
+    }
+  }, [route, focusView]);
 
   const navigate = useCallback((href: string) => {
     const url = new URL(href, window.location.href);
     if (url.origin !== window.location.origin) { window.location.assign(url.href); return; }
-    if (url.pathname === window.location.pathname && url.search === window.location.search) {
+    if (url.pathname === window.location.pathname && url.search === window.location.search && !url.hash && !window.location.hash) {
       // 同じページのリンク（ロゴなど）は先頭へ戻るだけ
       window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
       focusView();
       return;
     }
+    window.history.replaceState({ ...window.history.state, scrollY: window.scrollY }, '');
     window.history.pushState(null, '', url.pathname + url.search + url.hash);
     show();
   }, [show, focusView]);

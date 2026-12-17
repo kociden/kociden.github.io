@@ -27,7 +27,7 @@ export function GameGallery({ preview = false }: { preview?: boolean }) {
   return (
     <section className="gallery">
       <div className="gallery-head">
-        <h2>ブラウザで遊べるゲーム</h2>
+        <h2 id="play" tabIndex={-1}>ブラウザで遊べるゲーム</h2>
         <div>
           <a href={UNITYROOM}>unityroom ↗</a>
           <a href={GAME_SITE}>kociden.dev ↗</a>
@@ -47,7 +47,7 @@ export function GameGallery({ preview = false }: { preview?: boolean }) {
           </li>
         ))}
       </ul>
-      {preview && <Link className="gallery-all" href="/works/">ゲーム全{PLAYABLE.length}本を見る →</Link>}
+      {preview && <Link className="gallery-all" href="/works/#play">ゲーム全{PLAYABLE.length}本を見る →</Link>}
     </section>
   );
 }
