@@ -1,4 +1,4 @@
-import type { EventItem, GameItem, NewsItem, Profile, SkillGroup, Talk, WorkItem } from './types';
+import type { EventItem, GameItem, HeroSlide, NewsItem, Profile, SkillGroup, Talk, WorkItem } from './types';
 
 // ==========================================
 // サイトのコンテンツ
@@ -254,6 +254,18 @@ export const WORKS: WorkItem[] = [
 // content は詳細本文（HTML 可）。新しいものを上に追加。
 // ==========================================
 export const WORK_COUNT = WORKS.length + GITHUB_PROJECTS.length + PLAYABLE.length;
+
+// ==========================================
+// トップの大きな画像。上から順に流れ、先頭が最初に出る。
+// 足す・消す・並べ替えるときは、この配列だけ直せばよい。
+// 画像は 16:9 に切り抜かれる。見せたい位置がずれるときは position（例 '50% 20%'）で直す。
+// ==========================================
+export const HERO_SLIDES: HeroSlide[] = [
+  { image: '/assets/aigamejam-group.webp', href: '/news/n3/', caption: '主催　AI Gamejam Sapporo @ 北大' },
+  { image: '/events/aigamejam-2026/img/photos/play1.jpg', href: '/events/aigamejam-2026/', caption: 'AI Gamejam Sapporo　できたゲームで遊ぶ試遊会' },
+  { image: '/assets/riichi-hero.webp', href: '/games/houkago-riichi/', caption: '開発中　放課後リーチ！ 〜麻雀部の夏〜' },
+  { image: '/assets/lt-opus55.webp', href: '/lt/opus55-gamedev/', caption: '登壇　Opus 5.5でゲーム制作が段違いに変わった話', position: '50% 30%' },
+];
 
 export const VKAWAZ_URL = 'https://v-kawaz.github.io/';
 

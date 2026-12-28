@@ -121,3 +121,11 @@ export interface GameItem {
   shots: { src: string; alt: string; caption: string }[];
   links: GameLink[];   // X・YouTube など、ゲームの発信先（個人の連絡先とは分ける）
 }
+
+/** トップの大きな画像 1 枚ぶん */
+export interface HeroSlide {
+  image: string;
+  href: string;
+  caption: string;
+  position?: string; // 切り抜く位置（CSS の object-position）。省略時は中央
+}

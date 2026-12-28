@@ -1,34 +1,10 @@
 import { Projects } from '../Projects';
 import { GameGallery } from '../GameGallery';
 import { Repositories } from '../Repositories';
-import { useState } from 'react';
 import { PROFILE, SKILLS, VKAWAZ_URL } from '../../constants';
 import { Link } from '../SiteContext';
+import { Showcase } from './Showcase';
 import './home.css';
-
-const features = [
-  { href: '/games/houkago-riichi/', image: 'riichi-hero', caption: '開発中　放課後リーチ！ 〜麻雀部の夏〜' },
-  { href: '/news/n3/', image: 'aigamejam-group', caption: '主催　AI Gamejam Sapporo @ 北大' },
-  { href: '/lt/opus55-gamedev/', image: 'lt-opus55', caption: '登壇　Opus 5.5でゲーム制作が段違いに変わった話' },
-];
-
-function Showcase() {
-  const [index, setIndex] = useState(0);
-  const feature = features[index];
-  const move = (step: number) => setIndex(i => (i + step + features.length) % features.length);
-  return (
-    <section className="showcase" aria-label="制作・活動ピックアップ">
-      <Link href={feature.href}>
-        <img key={feature.image} src={`/assets/${feature.image}.webp`} width="800" height="450" alt="" />
-        <span aria-live="polite">{feature.caption}</span>
-      </Link>
-      <div className="pager">
-        <button aria-label="前の写真" onClick={() => move(-1)}>←</button>
-        <button aria-label="次の写真" onClick={() => move(1)}>→</button>
-      </div>
-    </section>
-  );
-}
 
 export default function Home() {
   return (

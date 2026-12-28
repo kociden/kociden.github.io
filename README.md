@@ -51,6 +51,11 @@ GitHub Pages で直接開けるよう、ビルド時にルートごとの静的 
 
 ニュースは `NEWS` に `{ id, date, title, tag, content }` を足すと `/news/<id>/` ができます。
 
+## トップの画像を変える
+
+`constants.ts` の `HERO_SLIDES` に `{ image, href, caption }` を並べます。上から順に流れ、先頭が最初に出ます。
+画像は 16:9 に切り抜かれます。見せたい位置がずれるときは `position: '50% 20%'` のように指定します。
+
 ## 開発・ビルド・デプロイ
 
 ```sh
